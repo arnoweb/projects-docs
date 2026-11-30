@@ -378,7 +378,8 @@ const platformGroups = [
           en: "Technical direction of the Silenseas project for the LVMH group.",
           fr: "Direction technique du projet Silenseas pour le groupe LVMH."
         },
-        stack: []
+        stack: [],
+        architectureUrl: "silenseas/portfolio-architecture.html"
       },
       {
         id: "MZ-OTB",
@@ -390,7 +391,8 @@ const platformGroups = [
           en: "Technical direction of the Maison Margiela website, built on Drupal and connected to an e-commerce API.",
           fr: "Direction technique du site Maison Margiela, construit sur Drupal et connecté à une API e-commerce."
         },
-        stack: ["Drupal", { en: "E-commerce API", fr: "API e-commerce" }]
+        stack: ["Drupal", { en: "E-commerce API", fr: "API e-commerce" }],
+        architectureUrl: "margiela/portfolio-architecture.html"
       },
       {
         id: "MZ-OTB-VR",

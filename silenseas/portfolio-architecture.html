@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silenseas · Architecture | ARNAUD.BRETON</title>
+  <meta name="description" content="Silenseas for Orient Express: technical architecture of a multi-site headless platform, Drupal 10 behind a Next.js 14 front end, synced with a cruise booking engine and built design-to-cost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Diagram styles: colours come from the portfolio tokens */
+    .dg text { font-family: var(--font-mono); fill: var(--text-dim); font-size: 10px; }
+    .dg .t { fill: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .dg .ta { fill: var(--accent); font-size: 11px; font-weight: 700; }
+    .dg .tb { fill: var(--accent-amber); font-size: 9.5px; letter-spacing: .06em; }
+    .dg .lbl { fill: var(--accent-amber); font-size: 9.5px; }
+    .dg .box { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+    .dg .box-a { fill: var(--bg); stroke: var(--accent-dim); stroke-width: 1.2; }
+    .dg .zone { fill: none; stroke: var(--border-soft); stroke-dasharray: 4 4; }
+    .dg .ln { stroke: var(--accent); stroke-width: 1.3; fill: none; }
+    .dg .ln-d { stroke: var(--text-faint); stroke-width: 1.2; fill: none; stroke-dasharray: 3 3; }
+    .dg .ah { fill: var(--accent); }
+    .dg .ah-d { fill: var(--text-faint); }
+  </style>
+  <script>
+    // Theme before first paint (no flash): saved choice, else the system preference.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="header-brand"><span class="name">ARNAUD.BRETON</span></div>
+  </header>
+
+  <main class="doc-page">
+    <a href="../index.html#platforms" class="doc-back-link">&larr; BACK TO PORTFOLIO</a>
+    <div class="doc-kicker">// PLATFORM PROJECTS: MZ-LVMH · LUXURY HOSPITALITY</div>
+    <h1 class="doc-title">SILENSEAS <span class="mono" style="color: var(--text-dim);">// ARCHITECTURE</span></h1>
+    <p class="doc-lede">One headless platform for several Orient Express sites: Drupal 10 holds the
+    content, Next.js 14 renders it, and a cron keeps cruise prices in line with the booking engine.
+    Every module was scoped and priced before it was built.</p>
+    <div class="doc-badges">
+      <span class="tag-chip">Headless CMS</span>
+      <span class="tag-chip">Drupal 10 · PHP 8.2</span>
+      <span class="tag-chip">Next.js 14 · React 18</span>
+      <span class="tag-chip">TypeScript</span>
+      <span class="tag-chip">JSON Schema</span>
+      <span class="tag-chip">IBS iTravel API</span>
+      <span class="tag-chip">Storybook</span>
+      <span class="tag-chip">Playwright</span>
+      <span class="tag-chip">GitLab CI · SonarQube</span>
+    </div>
+
+    <div class="doc-tabs" role="tablist" aria-label="Architecture views">
+      <button class="doc-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">01 · Overview</button>
+      <button class="doc-tab" role="tab" id="tab-arch" aria-controls="arch" aria-selected="false" tabindex="-1">02 · Architecture</button>
+      <button class="doc-tab" role="tab" id="tab-delivery" aria-controls="delivery" aria-selected="false" tabindex="-1">03 · Delivery &amp; quality</button>
+    </div>
+
+    <!-- ============================== 01 OVERVIEW ============================== -->
+    <div class="doc-panel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">The project</h2>
+        <p>Orient Express is the historic luxury travel brand now developed with the LVMH group.
+        Silenseas is its sailing yacht, the largest in the world. Its website had to present the
+        yacht, its itineraries and its cabins, and send guests to booking, on the same platform as
+        La Minerva, the brand's hotel in Rome.</p>
+        <p>I led the technical direction for about a year, with a team of <strong>4
+        people</strong>: architecture, estimates, back and front leads, delivery and
+        security.</p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-card-title">One platform, several sites</div>
+            <p>Each site gets its own shell (header, footer, menus, newsletter), its own editors
+            and its own content, from a single back office and a single front end.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Pages built by editors</div>
+            <p>Editors assemble pages from templates and modules. Adding or moving a component is
+            done in the back office, with no front-end release.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Booking data kept fresh</div>
+            <p>Cruise "from" prices and cabin categories come from the booking engine, so the site
+            never shows a price the booking flow will not honour.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Three languages</div>
+            <p>English, French and Italian, with one URL per language and per site.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Design to cost</h2>
+        <p>The client had a fixed budget and a launch date. Instead of one global quote, each
+        template and module was estimated line by line, per role (tech lead, front and back leads,
+        developers, design, functional), and linked to its Jira ticket.</p>
+        <p>For the costly modules we priced several versions, so the client chose the scope, not
+        just the price. The itinerary list, for example:</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Option</th><th>What the visitor gets</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>Itinerary list with a single filter: departure port</td></tr>
+              <tr><td>B</td><td>Filters built from the data, shown but independent from each other</td></tr>
+              <tr><td>C</td><td>Port and departure month computed from the data, across several years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 18px;">The remaining work was re-estimated every few weeks against
+        the Jira backlog, so scope decisions were made with current numbers.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Silenseas templates</h2>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Home page</div>
+            <div class="doc-step-desc">Video cover, editorial blocks on the yacht and a selection
+            of itineraries that editors pick and order by drag and drop.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">Itinerary page</div>
+            <div class="doc-step-desc">Hero video with an availability tag, a slider with one
+            slide per port of call, cabin categories with filters, experiences, and a sticky menu
+            that keeps the itinerary's name and booking link in view.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">Itinerary list</div>
+            <div class="doc-step-desc">All cruises with filters computed from the data (see the
+            options above).</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">04</div><div>
+            <div class="doc-step-title">Cabin category</div>
+            <div class="doc-step-desc">Each category with its own gallery and details.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">05</div><div>
+            <div class="doc-step-title">Forms</div>
+            <div class="doc-step-desc">Request information, request a brochure, newsletter.</div></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== 02 ARCHITECTURE ============================== -->
+    <div class="doc-panel" role="tabpanel" id="arch" aria-labelledby="tab-arch" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Platform</h2>
+        <div class="doc-diagram">
+          <svg class="dg" viewBox="0 0 760 470" role="img" aria-labelledby="pf-title pf-desc">
+            <title id="pf-title">Silenseas platform architecture</title>
+            <desc id="pf-desc">Editors work in a headless Drupal 10 back office. A cron syncs cruise prices and cabin categories from the IBS iTravel booking engine. Web forms send newsletter sign-ups to Mailchimp and purge stored data. Drupal exposes four routes: shell, page, sitemap and form submit. The Next.js 14 front end renders the La Minerva and Silenseas sites from those routes.</desc>
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <rect class="zone" x="10" y="22" width="165" height="440" rx="3"/>
+            <text class="tb" x="20" y="16">EDITORS &amp; SERVICES</text>
+            <rect class="zone" x="195" y="22" width="250" height="440" rx="3"/>
+            <text class="tb" x="205" y="16">BACK · DRUPAL 10 HEADLESS</text>
+            <rect class="zone" x="465" y="22" width="285" height="440" rx="3"/>
+            <text class="tb" x="475" y="16">FRONT · NEXT.JS 14</text>
+
+            <!-- Left -->
+            <rect class="box" x="20" y="50" width="145" height="70" rx="3"/>
+            <text class="t" x="32" y="72">EDITORS</text>
+            <text x="32" y="90">one team per site</text>
+            <text x="32" y="105">roles per section</text>
+
+            <rect class="box-a" x="20" y="150" width="145" height="85" rx="3"/>
+            <text class="ta" x="32" y="172">IBS iTRAVEL</text>
+            <text x="32" y="190">cruise booking</text>
+            <text x="32" y="205">engine</text>
+            <text x="32" y="220">availability API</text>
+
+            <rect class="box" x="20" y="265" width="145" height="50" rx="3"/>
+            <text class="t" x="32" y="287">MAILCHIMP</text>
+            <text x="32" y="304">newsletter</text>
+
+            <!-- Back -->
+            <rect class="box-a" x="205" y="50" width="230" height="150" rx="3"/>
+            <text class="ta" x="217" y="72">DRUPAL 10 · PHP 8.2</text>
+            <text x="217" y="92">page templates + modules</text>
+            <text x="217" y="108">(Paragraphs)</text>
+            <text x="217" y="124">in-house headless layer</text>
+            <text x="217" y="140">config in Git (drush cex/cim)</text>
+            <text x="217" y="156">Redis cache, sitemap, metatags</text>
+            <text x="217" y="172">focal point, WebP images</text>
+
+            <rect class="box-a" x="205" y="220" width="230" height="80" rx="3"/>
+            <text class="ta" x="217" y="242">IBS SYNC · CRON</text>
+            <text x="217" y="260">cruise "from" prices</text>
+            <text x="217" y="275">cabin categories</text>
+            <text x="217" y="290">error email to the team</text>
+
+            <rect class="box" x="205" y="320" width="230" height="65" rx="3"/>
+            <text class="t" x="217" y="342">WEBFORM</text>
+            <text x="217" y="360">contact, brochure, newsletter</text>
+            <text x="217" y="375">stored data purged (GDPR)</text>
+
+            <rect class="box" x="205" y="405" width="230" height="45" rx="3"/>
+            <text class="t" x="217" y="425">MARIADB · NGINX</text>
+            <text x="217" y="440">one database, all sites</text>
+
+            <line class="ln" x1="165" y1="85" x2="203" y2="85" marker-end="url(#a1)"/>
+            <path class="ln" d="M165 200 H185 V260 H203" marker-start="url(#a1)" marker-end="url(#a1)"/>
+            <path class="ln" d="M203 352 H185 V290 H167" marker-end="url(#a1)"/>
+            <line class="ln" x1="320" y1="220" x2="320" y2="202" marker-end="url(#a1)"/>
+            <text class="lbl" x="326" y="214">updates cruises</text>
+
+            <!-- Front -->
+            <rect class="box-a" x="475" y="50" width="265" height="95" rx="3"/>
+            <text class="ta" x="487" y="72">4 API ROUTES · JSON</text>
+            <text x="487" y="90">GET  /{lang}/api/component/ecrin</text>
+            <text x="487" y="105">GET  /{lang}/api/page?url=</text>
+            <text x="487" y="120">GET  /{lang}/api/component/sitemap</text>
+            <text x="487" y="135">POST /api/form/{id}/submit</text>
+
+            <rect class="box-a" x="475" y="170" width="265" height="120" rx="3"/>
+            <text class="ta" x="487" y="192">NEXT.JS 14 · REACT 18</text>
+            <text x="487" y="212">TypeScript · Node.js · PM2</text>
+            <text x="487" y="228">renders components by "type"</text>
+            <text x="487" y="244">site context read from the URL</text>
+            <text x="487" y="260">Zustand · React Query</text>
+            <text x="487" y="276">GSAP motion · Mapbox maps</text>
+
+            <rect class="box" x="475" y="320" width="125" height="55" rx="3"/>
+            <text class="t" x="487" y="342">LA MINERVA</text>
+            <text x="487" y="360">hotel, Rome</text>
+            <rect class="box" x="615" y="320" width="125" height="55" rx="3"/>
+            <text class="t" x="627" y="342">SILENSEAS</text>
+            <text x="627" y="360">sailing yacht</text>
+
+            <rect class="box" x="475" y="400" width="265" height="45" rx="3"/>
+            <text class="t" x="487" y="420">STORYBOOK</text>
+            <text x="487" y="436">every component, documented and tested</text>
+
+            <line class="ln" x1="435" y1="97" x2="473" y2="97" marker-end="url(#a1)"/>
+            <path class="ln" d="M473 135 H455 V352 H437" marker-end="url(#a1)"/>
+            <line class="ln" x1="607" y1="168" x2="607" y2="147" marker-end="url(#a1)"/>
+            <line class="ln" x1="537" y1="290" x2="537" y2="318" marker-end="url(#a1)"/>
+            <line class="ln" x1="677" y1="290" x2="677" y2="318" marker-end="url(#a1)"/>
+          </svg>
+          <div class="doc-diagram-caption">FIG. 1 · One back office and one front end serve every site. Four routes are the whole contract between them.</div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">How a page is built</h2>
+        <div class="doc-diagram">
+          <svg class="dg" viewBox="0 0 760 200" role="img" aria-labelledby="pg-title pg-desc">
+            <title id="pg-title">Page rendering contract</title>
+            <desc id="pg-desc">A page template chosen in the back office produces a PageContent JSON with a list of components, each with a type key. The front end's Dynamic component picks the matching ApiComponent for each type. ApiComponents use shared Commons. JSON Schemas generated from the TypeScript props validate the API answers.</desc>
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="a2d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-d" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <text class="tb" x="10" y="20">BACK OFFICE</text>
+            <text class="tb" x="360" y="20">FRONT END</text>
+
+            <rect class="box" x="10" y="35" width="130" height="75" rx="3"/>
+            <text class="t" x="22" y="57">PAGE TEMPLATE</text>
+            <text x="22" y="75">modules, fields,</text>
+            <text x="22" y="90">booking data</text>
+
+            <rect class="box-a" x="165" y="35" width="170" height="75" rx="3"/>
+            <text class="ta" x="177" y="57">PAGECONTENT</text>
+            <text x="177" y="75">{ components: [</text>
+            <text x="177" y="90">  { type, ...props } ] }</text>
+
+            <rect class="box-a" x="360" y="35" width="140" height="75" rx="3"/>
+            <text class="ta" x="372" y="57">DYNAMIC</text>
+            <text x="372" y="75">one component</text>
+            <text x="372" y="90">per "type" key</text>
+
+            <rect class="box-a" x="530" y="35" width="220" height="75" rx="3"/>
+            <text class="ta" x="542" y="57">APICOMPONENT</text>
+            <text x="542" y="75">its own data, no nesting</text>
+            <text x="542" y="90">talks to others via Context</text>
+
+            <rect class="box" x="165" y="140" width="170" height="50" rx="3"/>
+            <text class="t" x="177" y="162">JSON SCHEMAS</text>
+            <text x="177" y="179">generated from TS props</text>
+
+            <rect class="box" x="530" y="140" width="220" height="50" rx="3"/>
+            <text class="t" x="542" y="162">COMMONS</text>
+            <text x="542" y="179">shared UI, never called by the API</text>
+
+            <line class="ln" x1="140" y1="72" x2="163" y2="72" marker-end="url(#a2)"/>
+            <line class="ln" x1="335" y1="72" x2="358" y2="72" marker-end="url(#a2)"/>
+            <line class="ln" x1="500" y1="72" x2="528" y2="72" marker-end="url(#a2)"/>
+            <line class="ln" x1="640" y1="110" x2="640" y2="138" marker-end="url(#a2)"/>
+            <line class="ln-d" x1="250" y1="140" x2="250" y2="112" marker-end="url(#a2d)"/>
+            <text class="lbl" x="258" y="130">validates</text>
+          </svg>
+          <div class="doc-diagram-caption">FIG. 2 · The "type" key is the only link between a back-office module and a React component.</div>
+        </div>
+        <ul class="doc-check-list" style="margin-top: 20px;">
+          <li>A back-office key maps to JSON, which maps to React props. Changing a field type is a back-office change.</li>
+          <li>An ApiComponent never imports another ApiComponent. It only uses Commons, which keeps dependencies flat.</li>
+          <li>The front end downloads real API answers and checks them against the schemas, so contract breaks show up before release.</li>
+          <li>Layouts and nesting are handled by the front end. Editors choose components, not grids.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Booking engine sync</h2>
+        <p>The yacht's cruises are sold through IBS iTravel, the booking engine of the cruise
+        line. Each itinerary in Drupal carries its cruise identifier. A custom Drupal module calls
+        the engine's availability API on cron:</p>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Read availability</div>
+            <div class="doc-step-desc">For every itinerary, fetch availability per cruise and per
+            cabin category.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">Compute the "from" price</div>
+            <div class="doc-step-desc">Take the lowest available price, format it, and update the
+            itinerary only if it changed.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">Sync cabins</div>
+            <div class="doc-step-desc">Update the cabin categories shown on the itinerary
+            page.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">04</div><div>
+            <div class="doc-step-title">Warn people, not logs</div>
+            <div class="doc-step-desc">If a cruise is missing or the call fails, the module logs
+            it and emails the recipients set in the back office, so the business team knows
+            before a guest does.</div></div></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Images</h2>
+        <p>Hero images had to look right from a phone to a 4K screen. The front end defines the
+        largest size it needs per breakpoint (for example 3840×2160 on desktop, 2048×3540 on
+        mobile). The back office asks editors for images at those fixed ratios, with a focal
+        point, and the browser then requests only the widths it needs, in WebP.</p>
+      </section>
+    </div>
+
+    <!-- ============================== 03 DELIVERY ============================== -->
+    <div class="doc-panel" role="tabpanel" id="delivery" aria-labelledby="tab-delivery" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Pipelines</h2>
+        <p>Front and back live in two GitLab repositories, each with its own pipeline. Nothing is
+        deployed if the quality gates fail.</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Repository</th><th>Stages</th></tr></thead>
+            <tbody>
+              <tr><td>Back (Drupal)</td><td>SonarQube scan · config import · PHP Insights · build · deploy</td></tr>
+              <tr><td>Front (Next.js)</td><td>SonarQube scan · build · unit tests (Jest, JUnit report) · deploy · post-deploy</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 18px;">Drupal configuration is exported to Git with every change
+        and imported on deploy, so environments never drift. Locally, the back end runs in Docker
+        and a commit hook checks message format.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Tests</h2>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Static checks</div>
+            <div class="doc-step-desc">TypeScript checks, ESLint, Stylelint and Prettier
+            in a pre-commit hook. PHP Insights on the back end, with local and CI rule
+            sets.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">Unit and component tests</div>
+            <div class="doc-step-desc">Jest and Testing Library on the front end, PHPUnit on the
+            back end. Every component lives in Storybook.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">End-to-end, on every page</div>
+            <div class="doc-step-desc">Playwright runs on acceptance, pre-production and
+            production. The list of URLs comes from the site's own sitemap, so new pages are
+            tested without anyone adding them by hand.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">04</div><div>
+            <div class="doc-step-title">API contract</div>
+            <div class="doc-step-desc">Real API answers are downloaded and checked against the
+            JSON Schemas before a release.</div></div></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Security</h2>
+        <ul class="doc-check-list">
+          <li>OWASP ZAP scans of the front end, with each warning triaged and tracked.</li>
+          <li>A penetration test of the front end before launch.</li>
+          <li>Dependency vulnerability reviews on the front-end packages.</li>
+          <li>Every API request, GET and POST, sanitised on the back end.</li>
+          <li>Form data purged from the CMS database once it has been sent, for GDPR.</li>
+          <li>Editors of one site cannot see or edit the content of the other.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Environments</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Environment</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td>Local</td><td>Docker back end, Next.js dev server, Storybook</td></tr>
+              <tr><td>Integration</td><td>Agency testing, source of the reference database</td></tr>
+              <tr><td>Acceptance</td><td>Client testing</td></tr>
+              <tr><td>Pre-production (×2)</td><td>Release validation, a second one for a parallel stream of work</td></tr>
+              <tr><td>Production</td><td>Public sites</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="doc-footer-links">
+      <a href="https://www.orient-express.com" target="_blank" rel="noopener" class="btn btn-secondary">[ LIVE SITE ]</a>
+      <a href="../index.html#platforms" class="btn btn-secondary">[ ALL PLATFORM PROJECTS ]</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>ARNAUD.BRETON · TECH PORTFOLIO SYSTEM</div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.doc-tab'));
+      function show(id, focus) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
+        if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          var next = tabs[(i + d + tabs.length) % tabs.length];
+          show(next.getAttribute('aria-controls'), true);
+        });
+      });
+      var initial = location.hash.slice(1);
+      if (['overview', 'arch', 'delivery'].indexOf(initial) !== -1) show(initial);
+    })();
+  </script>
+</body>
+</html>
