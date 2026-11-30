@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Arnaud Breton · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #14161a;
+    --muted: #555b66;
+    --line: #d9dce1;
+    --soft: #f4f5f7;
+    --accent: #1d7a4c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden;
+    padding: 11mm 12mm 9mm;
+    font: 400 8.4pt/1.38 Inter, sans-serif; color: var(--ink);
+    display: flex; flex-direction: column;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* HEADER */
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 5mm;
+    padding-bottom: 4.5mm; border-bottom: 1.6pt solid var(--ink); }
+  .kicker { font: 500 7pt "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 700 24pt/1.05 "JetBrains Mono", monospace; letter-spacing: -.01em; margin-top: 1.5mm; }
+  .role { white-space: nowrap; font: 600 10.4pt/1.3 Inter, sans-serif; margin-top: 1mm; }
+  .pitch { margin-top: 2.2mm; max-width: 118mm; color: var(--muted); font-size: 8.6pt; }
+  .contact { flex: none; display: flex; gap: 3.5mm; align-items: flex-start; }
+  .contact ul { list-style: none; font-size: 7.8pt; display: grid; gap: 1.3mm; margin-top: .6mm; }
+  .contact li b { display: inline-block; width: 17.5mm; font: 500 6.6pt "JetBrains Mono", monospace; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .contact li a { border-bottom: .6pt solid var(--accent); }
+  .qr { text-align: center; font: 500 5.8pt "JetBrains Mono", monospace; letter-spacing: .08em; color: var(--muted); }
+  .qr img { display: block; width: 17mm; height: 17mm; margin-bottom: 1mm; }
+
+  /* LAYOUT */
+  .grid { flex: 1; display: grid; grid-template-columns: 1fr 58mm; gap: 7mm; padding-top: 4.5mm; min-height: 0; }
+  section + section { margin-top: 4.2mm; }
+  h2 { display: flex; align-items: baseline; gap: 2mm; font: 700 9pt "JetBrains Mono", monospace; letter-spacing: .1em;
+    text-transform: uppercase; padding-bottom: 1.4mm; margin-bottom: 2.4mm; border-bottom: .6pt solid var(--line); }
+  h2 .n { color: var(--accent); }
+  h2 .go { margin-left: auto; font: 500 6.4pt "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--accent); }
+
+  /* AI PROJECTS */
+  .proj { padding: 2.4mm 3mm; border: .6pt solid var(--line); border-left: 2pt solid var(--accent); border-radius: 1.2mm; }
+  .proj + .proj { margin-top: 2.2mm; }
+  .proj-head { display: flex; align-items: baseline; gap: 2mm; flex-wrap: wrap; }
+  .proj-head h3 { font: 700 9.6pt "JetBrains Mono", monospace; }
+  .proj-head .cat { font-size: 7.4pt; color: var(--muted); }
+  .proj-head .status { margin-left: auto; font: 500 6pt "JetBrains Mono", monospace; letter-spacing: .08em; padding: .3mm 1.4mm; border: .6pt solid var(--ink); border-radius: 1mm; }
+  .value { font-weight: 600; margin-top: .8mm; }
+  .desc { color: var(--muted); margin-top: .6mm; font-size: 7.9pt; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: 1.4mm; }
+  .chip { font: 500 6.4pt "JetBrains Mono", monospace; padding: .3mm 1.3mm; background: var(--soft); border-radius: .8mm; }
+  .links { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 1.6mm; font: 500 6.8pt "JetBrains Mono", monospace; letter-spacing: .04em; }
+  .links a { color: var(--accent); border-bottom: .5pt solid currentColor; }
+
+  /* LAB */
+  .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 4mm; }
+  .lab-item h4 { font: 700 7.8pt "JetBrains Mono", monospace; margin-bottom: .9mm; }
+  .lab-item h4 a { border-bottom: .5pt solid var(--accent); }
+  .lab-item p { color: var(--muted); font-size: 7.3pt; line-height: 1.32; }
+
+  /* SIDEBAR */
+  aside p { font-size: 7.9pt; }
+  aside p + p { margin-top: 1.6mm; }
+  .clients { list-style: none; display: grid; gap: 1.9mm; }
+  .clients li { font-size: 7.6pt; line-height: 1.3; }
+  .clients strong { display: block; font-size: 8pt; }
+  .clients .sector { display: block; font: 500 6.2pt "JetBrains Mono", monospace; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; margin-top: 1mm; }
+  .clients span.meta { color: var(--muted); }
+  .clients a { color: var(--accent); font: 500 6.4pt "JetBrains Mono", monospace; border-bottom: .5pt solid currentColor; }
+  .stack dt { font: 500 6.4pt "JetBrains Mono", monospace; letter-spacing: .1em; color: var(--muted); margin-top: 1.4mm; }
+  .stack dt:first-child { margin-top: 0; }
+  .stack dd { font-size: 7.6pt; }
+  .training { font-size: 7.6pt; }
+  .training a { color: var(--accent); border-bottom: .5pt solid currentColor; }
+
+  /* FOOTER */
+  footer { margin-top: 4mm; padding-top: 3mm; border-top: 1.6pt solid var(--ink); display: flex; align-items: center; gap: 4mm; }
+  footer .label { white-space: nowrap; font: 700 7pt "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+  footer nav { display: flex; gap: 1.6mm; margin-left: auto; }
+  footer nav a { font: 500 6.8pt "JetBrains Mono", monospace; padding: .6mm 2mm; border: .6pt solid var(--ink); border-radius: 1mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="kicker">Portfolio · Disponible pour missions</div>
+    <h1>ARNAUD BRETON</h1>
+    <div class="role">Agentic AI Solutions Architect &amp; Engineer</div>
+    <p class="pitch">Je conçois et je développe des produits et des solutions agentiques à base d'IA, en combinant ingénierie produit, agents de code IA, workflows LLM et automatisation des processus métier, de l'idée à la mise en production.</p>
+  </div>
+  <div class="contact">
+    <ul>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/bretonarnaud">linkedin.com/in/bretonarnaud</a></li>
+      <li><b>Portfolio</b><a href="https://arnoweb.github.io/projects-docs/?lang=fr">arnoweb.github.io/projects-docs</a></li>
+      <li><b>GitHub</b><a href="https://github.com/arnoweb">github.com/arnoweb</a></li>
+      <li><b>Échange</b><a href="https://calendly.com/a-breton-likyly/quel-est-votre-besoin-digital-ia">Réserver un appel (Calendly)</a></li>
+      <li><b>CV</b><a href="https://arnoweb.github.io/projects-docs/assets/pdf/Arnaud_BRETON_CV_2026_EN.pdf">Télécharger le CV (PDF)</a></li>
+    </ul>
+    <a class="qr" href="https://arnoweb.github.io/projects-docs/?lang=fr"><img src="qr-portfolio.svg" alt="QR code du portfolio">PORTFOLIO</a>
+    <a class="qr" href="https://www.linkedin.com/in/bretonarnaud"><img src="qr-linkedin.svg" alt="QR code LinkedIn">LINKEDIN</a>
+  </div>
+</header>
+
+<div class="grid">
+  <main>
+    <section>
+      <h2><span class="n">01</span> Projets IA <a class="go" href="https://arnoweb.github.io/projects-docs/?lang=fr#projects">VOIR LA SECTION ›</a></h2>
+
+      <article class="proj">
+        <div class="proj-head"><h3>LIKYLY</h3><span class="cat">SaaS de recommandation</span><span class="status">ACTIF</span></div>
+        <p class="value">Aidez vos utilisateurs à découvrir ce qu'ils vont aimer.</p>
+        <p class="desc">API de recommandation multi-tenant (par contenu, collaborative ALS et hybride). Un assistant d'installation agentique la configure, puis l'assistant de code IA l'intègre au code grâce à un serveur MCP.</p>
+        <div class="chips"><span class="chip">Machine Learning (ALS)</span><span class="chip">Embeddings</span><span class="chip">PyTorch</span><span class="chip">PostgreSQL + pgvector</span><span class="chip">MCP</span><span class="chip">FastAPI</span></div>
+        <div class="links">
+          <a href="https://likyly.com">likyly.com</a>
+          <a href="https://github.com/Likyly/likyly-recsys">GitHub</a>
+          <a href="https://arnoweb.github.io/projects-docs/likyly-recsys/portfolio-business-value.html">Valeur métier</a>
+          <a href="https://arnoweb.github.io/projects-docs/likyly-recsys/portfolio-architecture.html">Architecture</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><h3>SKILLZFOREST</h3><span class="cat">Marketplace de skills IA et gestionnaire desktop</span><span class="status">PRÉ-LANCEMENT</span></div>
+        <p class="value">Des skills IA de confiance, installées en un clic dans Claude, Codex ou Cursor, et tenues à jour.</p>
+        <p class="desc">Plateforme découplée (API FastAPI derrière APISIX, site Next.js, application desktop Tauri/Rust). Chaque skill passe une revue pilotée par n8n : scanners, cinq auditeurs LLM, une exécution d'agent en bac à sable et un juge, le tout tracé dans Langfuse.</p>
+        <div class="chips"><span class="chip">Revue LLM multi-agents</span><span class="chip">n8n</span><span class="chip">Langfuse</span><span class="chip">FastAPI + APISIX</span><span class="chip">Tauri / Rust</span><span class="chip">MCP</span></div>
+        <div class="links">
+          <a href="https://skillzforest.com">skillzforest.com</a>
+          <a href="https://github.com/skillzforest/skillzforest-skills">GitHub</a>
+          <a href="https://arnoweb.github.io/projects-docs/skillzforest/portfolio-business-value.html">Valeur métier</a>
+          <a href="https://arnoweb.github.io/projects-docs/skillzforest/portfolio-architecture.html">Architecture</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><h3>DATA TO FORM</h3><span class="cat">SaaS d'automatisation de formulaires</span><span class="status">ACTIF</span></div>
+        <p class="value">Des données non structurées transformées en formulaires web prêts à envoyer, sans ressaisie.</p>
+        <p class="desc">Cascade de correspondance à 4 niveaux (synonymes, mémoire apprise, modèle sémantique local, puis LLM en dernier recours) entre colonnes de tableur et champs de formulaire. Le navigateur côté serveur est diffusé en direct dans l'onglet de l'utilisateur, qui peut reprendre la main.</p>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Playwright</span><span class="chip">Encodeur local (ONNX)</span><span class="chip">LLM</span><span class="chip">WebSocket</span><span class="chip">SQLite</span></div>
+        <div class="links">
+          <a href="https://datatoform.com">datatoform.com</a>
+          <a href="https://arnoweb.github.io/projects-docs/data-to-form/portfolio-business-value.html">Valeur métier</a>
+          <a href="https://arnoweb.github.io/projects-docs/data-to-form/portfolio-architecture.html">Architecture</a>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2><span class="n">02</span> Le Lab · projets expérimentaux <a class="go" href="https://arnoweb.github.io/projects-docs/?lang=fr#lab">VOIR LA SECTION ›</a></h2>
+      <div class="lab">
+        <div class="lab-item">
+          <h4><a href="https://romkade.com">ROMKADE</a></h4>
+          <p>Console rétro portable pilotée depuis l'ordinateur en Wi-Fi. Assistant IA, serveur MCP (ChatGPT, Claude, Google Home), recherche Typesense.</p>
+        </div>
+        <div class="lab-item">
+          <h4><a href="https://www.xp-flightdeck.com">XP-FlightDeck</a></h4>
+          <p>Gamification du simulateur X-Plane 12 : deck web sur tablette, missions notées, relais Node.js et plugin natif C++.</p>
+        </div>
+        <div class="lab-item">
+          <h4><a href="https://github.com/arnoweb/gen-ai-faq">Gen AI FAQ</a></h4>
+          <p>Fine-tuning de modèles Hugging Face pour un assistant FAQ en RAG, avec reranking cross-encoder. Applications Streamlit en ligne.</p>
+        </div>
+        <div class="lab-item">
+          <h4><a href="https://github.com/arnoweb/machine-learning-linearreg-kneighbours-kfold/blob/master/ML-4-case-golf.ipynb">Golf &amp; Performance</a></h4>
+          <p>Machine learning pur : régressions KNN et linéaire comparées par validation croisée K-fold pour prédire une distance de portée.</p>
+        </div>
+        <div class="lab-item">
+          <h4><a href="https://github.com/arnoweb/googlecoral">Google Coral Edge AI</a></h4>
+          <p>Reconnaissance d'objets en temps réel sur l'Edge TPU de la Google Coral Dev Board, image par image depuis la caméra.</p>
+        </div>
+        <div class="lab-item">
+          <h4><a href="https://arnoweb.github.io/projects-docs/?lang=fr#training">Formation en cours · Blent.ai</a></h4>
+          <p>Parcours IA générative : Python (API DigiMarket), LLM Engineer, Agentic AI.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section>
+      <h2><span class="n">03</span> À propos</h2>
+      <p>Vingt ans dans le digital : développeur, lead, puis directeur de projet technique chez Mazarine Digital. Ce qui me motive : partir d'une idée, la façonner avec l'équipe et l'accompagner jusqu'à la production.</p>
+      <p>Aujourd'hui, IA générative et développement agentique, mis en pratique sur de vrais produits.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">04</span> Plateformes clients <a class="go" href="https://arnoweb.github.io/projects-docs/?lang=fr#platforms">›</a></h2>
+      <ul class="clients">
+        <li><span class="sector">Institutions culturelles</span></li>
+        <li><strong>Musée du Louvre</strong><span class="meta">Headless Next.js + Drupal · équipe de 6</span> <a href="https://arnoweb.github.io/projects-docs/louvre/portfolio-architecture.html">architecture</a></li>
+        <li><strong>Opéra national de Paris</strong><span class="meta">Laravel, TypeScript, API billetterie · équipe de 6</span> <a href="https://arnoweb.github.io/projects-docs/opera/portfolio-architecture.html">architecture</a></li>
+        <li><span class="sector">Maisons de luxe</span></li>
+        <li><strong>Silenseas · LVMH</strong><span class="meta">Voilier Orient Express · 4 personnes, un an</span> <a href="https://arnoweb.github.io/projects-docs/silenseas/portfolio-architecture.html">architecture</a></li>
+        <li><strong>Maison Margiela · OTB</strong><span class="meta">Drupal + API e-commerce</span> <a href="https://arnoweb.github.io/projects-docs/margiela/portfolio-architecture.html">architecture</a></li>
+        <li><strong>Viktor &amp; Rolf · OTB</strong> <strong>Bottega Veneta · Kering</strong></li>
+        <li><span class="sector">Hôtellerie</span></li>
+        <li><strong>Thalassa · Accor</strong><span class="meta">API hôtelières et Stripe · 5 personnes, un an</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">05</span> Stack <a class="go" href="https://arnoweb.github.io/projects-docs/?lang=fr#stack">›</a></h2>
+      <dl class="stack">
+        <dt>IA / ML</dt><dd>Python, PyTorch, scikit-learn, Hugging Face, LangChain, Langfuse, bases vectorielles, n8n, MCP</dd>
+        <dt>BACKEND / WEB</dt><dd>FastAPI, Node.js, React, Next.js, PHP, Laravel, Drupal, conception d'API</dd>
+        <dt>DEVOPS / CLOUD</dt><dd>Docker, Apache APISIX, AWS, Linux, Git, CI/CD</dd>
+        <dt>GESTION DE PROJET</dt><dd>Agile, Scrum, Jira, Confluence</dd>
+      </dl>
+    </section>
+  </aside>
+</div>
+
+<footer>
+  <span class="label">Sections du portfolio</span>
+  <nav>
+    <a href="https://arnoweb.github.io/projects-docs/?lang=fr#about">À propos</a>
+    <a href="https://arnoweb.github.io/projects-docs/?lang=fr#projects">Projets IA</a>
+    <a href="https://arnoweb.github.io/projects-docs/?lang=fr#lab">Le Lab</a>
+    <a href="https://arnoweb.github.io/projects-docs/?lang=fr#platforms">Plateformes</a>
+    <a href="https://arnoweb.github.io/projects-docs/?lang=fr#stack">Stack</a>
+    <a href="https://arnoweb.github.io/projects-docs/?lang=fr#contact">Contact</a>
+  </nav>
+</footer>
+
+</body>
+</html>
