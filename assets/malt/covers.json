@@ -187,6 +187,23 @@
           "note": "en revue"
         }
       ]
+    },
+    {
+      "slug": "10-smartqonsumer",
+      "kicker": "CRM pour la vente indirecte",
+      "title": "SMARTQONSUMER",
+      "value": "Un QR Code GS1 sur le produit fait de l'acheteur anonyme un membre du club fidélité, puis le destinataire de vos campagnes email.",
+      "chips": [
+        "GS1 Digital Link",
+        "FastAPI",
+        "PostgreSQL",
+        "Next.js",
+        "OCR"
+      ],
+      "status": "Démo en ligne",
+      "image": "src/sq-home.jpg",
+      "frame": "smartqonsumer.com",
+      "service": "Un CRM et un club fidélité sur mesure pour des produits vendus en magasin"
     }
   ]
 }
