@@ -13,7 +13,7 @@ const only = process.argv[2];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Values still to be supplied show up in amber so they can't be missed.
-const TODO = { BUDGET: "à compléter", PERIOD: "à compléter", DURATION: "à compléter" };
+const TODO = { BUDGET: "à compléter", PERIOD: "à compléter", DURATION: "à compléter", TODO: "à compléter" };
 const val = (s) => (TODO[s] ? `<span class="todo">${TODO[s]}</span>` : esc(s));
 
 const ICONS = {
@@ -88,9 +88,9 @@ li:before{content:">";position:absolute;left:0;top:0;font:700 16px/1.45 "JetBrai
 </div>
 <div class="kpis" style="grid-template-columns:repeat(${it.kpis.length},1fr)">${it.kpis.map((k) => `<div class="kpi"><div class="badge">${icon(k.icon)}</div><div><b>${val(k.value)}</b><small>${esc(k.label)}</small></div></div>`).join("")}</div>
 <div class="cols">
-  <div class="col"><h2>${icon("flag")}<em>//</em> Gestion de projet</h2><ul>${it.management.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+  <div class="col"><h2>${icon("flag")}<em>//</em> Gestion de projet</h2><ul>${it.management.map((m) => `<li>${val(m)}</li>`).join("")}</ul>
     <div class="chips">${it.highlights.map((h) => `<span class="chip hl">${esc(h)}</span>`).join("")}</div></div>
-  <div class="col"><h2>${icon("code")}<em>//</em> Orientation technique</h2><ul>${it.tech.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+  <div class="col"><h2>${icon("code")}<em>//</em> Orientation technique</h2><ul>${it.tech.map((m) => `<li>${val(m)}</li>`).join("")}</ul>
     <div class="chips">${it.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>
 </div>
 <div class="foot"><span><b>${esc(data.author)}</b> · Directeur de projets techniques digitaux</span><span class="lnk">${icon("link")}${esc(it.link)}</span></div>

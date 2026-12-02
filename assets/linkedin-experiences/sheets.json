@@ -326,6 +326,95 @@
         "CSS"
       ],
       "link": "arnoweb.github.io/projects-docs"
+    },
+    {
+      "slug": "07-ferragamo",
+      "code": "MZ-FERRAGAMO",
+      "sector": "Maison de luxe",
+      "client": "Salvatore Ferragamo",
+      "project": "Uomo · landing pages parfum et prototype de vidéo shoppable",
+      "pitch": "Le lancement en ligne du parfum Uomo : des landing pages intégrées au site de la marque via YOOX, et un prototype de vidéo où l'on achète les produits vus à l'écran.",
+      "role": "Chef de projet technique",
+      "period": "",
+      "kpis": [
+        {
+          "icon": "users",
+          "value": "TODO",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "flag",
+          "value": "2",
+          "label": "livrables : landing pages, vidéo shoppable"
+        },
+        {
+          "icon": "layers",
+          "value": "100 %",
+          "label": "front : HTML, CSS, JS"
+        }
+      ],
+      "management": [
+        "Gestion technique du projet et suivi du planning",
+        "Coordination avec les équipes YOOX de la marque",
+        "Cadrage et réalisation du prototype de vidéo shoppable",
+        "Management de l'équipe de développement"
+      ],
+      "tech": [
+        "Landing pages publiées avec YOOX YLanding",
+        "Intégration en HTML, CSS et JavaScript",
+        "Vidéo shoppable : produits cliquables pendant la lecture"
+      ],
+      "highlights": [
+        "Lancement parfum",
+        "Vidéo shoppable",
+        "Intégration YOOX"
+      ],
+      "stack": [
+        "YOOX YLanding",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "link": "arnoweb.github.io/projects-docs"
+    },
+    {
+      "slug": "08-viktor-rolf",
+      "code": "MZ-OTB-VR",
+      "sector": "Maison de luxe",
+      "client": "Viktor & Rolf · OTB",
+      "project": "Expérience digitale de la maison",
+      "pitch": "Une expérience digitale pour la maison de haute couture néerlandaise, au sein du groupe OTB.",
+      "role": "Chef de projet technique",
+      "period": "",
+      "kpis": [
+        {
+          "icon": "users",
+          "value": "TODO",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "calendar",
+          "value": "TODO",
+          "label": "année du projet"
+        },
+        {
+          "icon": "building",
+          "value": "OTB",
+          "label": "groupe, comme Maison Margiela"
+        }
+      ],
+      "management": [
+        "Direction technique du projet",
+        "TODO"
+      ],
+      "tech": [
+        "TODO"
+      ],
+      "highlights": [
+        "Haute couture"
+      ],
+      "stack": [],
+      "link": "arnoweb.github.io/projects-docs"
     }
   ]
 }
