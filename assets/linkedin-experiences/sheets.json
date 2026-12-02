@@ -339,7 +339,7 @@
       "kpis": [
         {
           "icon": "users",
-          "value": "TODO",
+          "value": "2",
           "label": "personnes dans l'équipe"
         },
         {
@@ -357,7 +357,7 @@
         "Gestion technique du projet et suivi du planning",
         "Coordination avec les équipes YOOX de la marque",
         "Cadrage et réalisation du prototype de vidéo shoppable",
-        "Management de l'équipe de développement"
+        "Management d'une équipe de 2 personnes"
       ],
       "tech": [
         "Landing pages publiées avec YOOX YLanding",
@@ -385,16 +385,16 @@
       "project": "Expérience digitale de la maison",
       "pitch": "Une expérience digitale pour la maison de haute couture néerlandaise, au sein du groupe OTB.",
       "role": "Chef de projet technique",
-      "period": "",
+      "period": "2017",
       "kpis": [
         {
           "icon": "users",
-          "value": "TODO",
+          "value": "2",
           "label": "personnes dans l'équipe"
         },
         {
           "icon": "calendar",
-          "value": "TODO",
+          "value": "2017",
           "label": "année du projet"
         },
         {
@@ -405,10 +405,13 @@
       ],
       "management": [
         "Direction technique du projet",
-        "TODO"
+        "Création et suivi du planning",
+        "Management d'une équipe de 2 personnes",
+        "Recommandations techniques à la maison"
       ],
       "tech": [
-        "TODO"
+        "Traduction des besoins de la maison en architecture et en code",
+        "Cahier des charges technique et fonctionnel"
       ],
       "highlights": [
         "Haute couture"
