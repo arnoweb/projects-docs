@@ -2,6 +2,22 @@
   "role": "Développeur IA senior · Agents IA, RAG, MCP",
   "items": [
     {
+      "slug": "00-portfolio-pdf",
+      "kicker": "Portfolio en une page",
+      "title": "PORTFOLIO PDF",
+      "value": "Projets IA, lab, plateformes clients et stack réunis sur une page A4, avec les liens vers chaque architecture.",
+      "chips": [
+        "Projets IA",
+        "Le Lab",
+        "Plateformes clients",
+        "Stack"
+      ],
+      "status": "PDF à télécharger",
+      "image": "src/portfolio-pdf-fr.jpg",
+      "frame": "Arnaud_BRETON_Portfolio_FR.pdf",
+      "service": "Une vue d'ensemble de mes projets et références en deux minutes"
+    },
+    {
       "slug": "01-likyly",
       "kicker": "SaaS de recommandation",
       "title": "LIKYLY",
