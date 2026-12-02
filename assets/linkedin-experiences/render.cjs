@@ -78,7 +78,7 @@ li:before{content:">";position:absolute;left:0;top:0;font:700 16px/1.45 "JetBrai
 .foot .lnk{display:flex;align-items:center;gap:8px;color:var(--accent)}
 .foot .lnk .ic{width:17px;height:17px}
 </style></head><body>
-<div class="top"><span><b>ARNAUD.BRETON</b> // RÉFÉRENCE CLIENT · <span class="acc">${esc(it.code)}</span></span><span><span class="dot"></span>${esc(data.agency)}${it.period ? " · " + val(it.period) : ""}</span></div>
+<div class="top"><span><b>ARNAUD.BRETON</b> // ${esc(it.label || "RÉFÉRENCE CLIENT")} · <span class="acc">${esc(it.code)}</span></span><span><span class="dot"></span>${esc(it.agency || data.agency)}${it.period ? " · " + val(it.period) : ""}</span></div>
 <div class="head">
   <div class="role"><span>${icon("briefcase")}${esc(it.role)}</span></div>
   <div class="kicker">${icon("target")}${esc(it.sector)}</div>

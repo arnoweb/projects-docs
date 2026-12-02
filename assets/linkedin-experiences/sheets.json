@@ -204,15 +204,15 @@
       ],
       "tech": [
         "Drupal 8 : catalogue, recherche, fiches produit et back-office",
-        "Prix et disponibilités par l'API Management d'Accor",
+        "Multithread en PHP : appels parallèles (Guzzle) aux services Accor",
         "Prix « à partir de » calculés chaque nuit sur six mois",
         "Réservation et paiement dans le tunnel Accor en marque blanche"
       ],
       "highlights": [
         "E-commerce",
+        "Multithread PHP",
         "3 parcours de réservation",
-        "SEO préservé",
-        "Objectif < 2 s"
+        "SEO préservé"
       ],
       "stack": [
         "Drupal 8",
@@ -417,6 +417,363 @@
         "Haute couture"
       ],
       "stack": [],
+      "link": "arnoweb.github.io/projects-docs"
+    },
+    {
+      "slug": "01b-opera-play",
+      "code": "MZ-OPERA-PLAY",
+      "sector": "Institution culturelle · streaming",
+      "client": "Paris Opera Play",
+      "project": "play.operadeparis.fr · le « Netflix » de l'Opéra",
+      "pitch": "Les spectacles de l'Opéra national de Paris en streaming, en direct et à la demande, sur une plateforme reliée à la billetterie et aux comptes clients de l'Opéra.",
+      "role": "Directeur de projets techniques (MOE)",
+      "period": "",
+      "kpis": [
+        {
+          "icon": "globe",
+          "value": "Live",
+          "label": "et vidéo à la demande"
+        },
+        {
+          "icon": "layers",
+          "value": "5",
+          "label": "services intégrés"
+        },
+        {
+          "icon": "code",
+          "value": "2",
+          "label": "couches : Laravel et Next.js"
+        }
+      ],
+      "management": [
+        "Direction technique de la plateforme de streaming",
+        "Intégration des prestataires : vidéo, paiement, billetterie, mesure d'audience",
+        "Comptes clients partagés avec operadeparis.fr via la billetterie Secutix",
+        "Recette de l'Opéra, mises en production et suivi de performance"
+      ],
+      "tech": [
+        "Back-office et API en Laravel, front en Next.js",
+        "Lecteur JW Player pour le direct et la vidéo à la demande",
+        "Paiement Stripe, comptes clients Secutix",
+        "Images Cloudinary, mesure d'audience Piano Analytics"
+      ],
+      "highlights": [
+        "Streaming",
+        "Direct",
+        "Vidéo à la demande",
+        "Paiement en ligne"
+      ],
+      "stack": [
+        "Laravel",
+        "Next.js",
+        "JW Player",
+        "Stripe",
+        "Secutix",
+        "Piano Analytics"
+      ],
+      "link": "play.operadeparis.fr"
+    },
+    {
+      "slug": "10-visioscene-billetterie",
+      "code": "WU-TICKETING",
+      "agency": "WILL UP DIGITAL · VISIOSCÈNE",
+      "sector": "Billetterie spectacle",
+      "client": "Visioscène",
+      "project": "visioscene.com · billetterie théâtre sur l'API Ticketmaster",
+      "pitch": "Le site de billetterie de spectacles de Visioscène, alimenté en continu par les données Ticketmaster grâce à des workers asynchrones d'ingestion.",
+      "role": "Chef de projet web · lead développeur back",
+      "period": "2012 → 2015",
+      "kpis": [
+        {
+          "icon": "users",
+          "value": "3 + 3",
+          "label": "développeurs en France et à Madagascar"
+        },
+        {
+          "icon": "cycle",
+          "value": "Async",
+          "label": "workers d'ingestion des données"
+        },
+        {
+          "icon": "layers",
+          "value": "Ticketmaster",
+          "label": "API de billetterie"
+        }
+      ],
+      "management": [
+        "Direction technique et fonctionnelle du site de billetterie",
+        "Management de 6 développeurs : 3 en France, 3 à Madagascar",
+        "Conception des évolutions des sites de billetterie",
+        "Chiffrage et planning"
+      ],
+      "tech": [
+        "Lead développeur back en PHP Zend Framework 1.9",
+        "Import Ticketmaster par workers asynchrones d'ingestion",
+        "Données billetterie servies aux applications web",
+        "Refonte du module de paiement en ligne Paybox"
+      ],
+      "highlights": [
+        "Ingestion de données",
+        "Équipe offshore",
+        "Billetterie"
+      ],
+      "stack": [
+        "PHP",
+        "Zend Framework",
+        "Ticketmaster API",
+        "Paybox"
+      ],
+      "link": "visioscene.com"
+    },
+    {
+      "slug": "11-api-video",
+      "code": "WU-VIDEO-API",
+      "agency": "WILL UP DIGITAL · VISIOSCÈNE",
+      "sector": "API · médias",
+      "client": "API vidéo",
+      "project": "Bandes-annonces de théâtre diffusées chez les médias partenaires",
+      "pitch": "Une API qui distribue les bandes-annonces de théâtre de Visioscène sur des plateformes partenaires comme 20 Minutes ou la Fnac, avec une gestion des API par Google Apigee.",
+      "role": "Chef de projet web · lead développeur back",
+      "period": "2012 → 2015",
+      "kpis": [
+        {
+          "icon": "users",
+          "value": "3",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "layers",
+          "value": "Apigee",
+          "label": "gestion des API (APIM)"
+        },
+        {
+          "icon": "globe",
+          "value": "Médias",
+          "label": "partenaires : 20 Minutes, Fnac…"
+        }
+      ],
+      "management": [
+        "Conception technique de l'API vidéo pour les partenaires",
+        "Management d'une équipe de 3 personnes",
+        "Ouverture aux médias partenaires : 20 Minutes, Fnac",
+        "Chiffrage et planning"
+      ],
+      "tech": [
+        "API vidéo développée en PHP Zend Framework",
+        "Google Apigee en APIM : accès et clés des partenaires",
+        "Lecteur JW Player et publicité vidéo Ad Videum",
+        "Bandes-annonces intégrées sur les sites partenaires"
+      ],
+      "highlights": [
+        "API partenaires",
+        "APIM",
+        "Vidéo"
+      ],
+      "stack": [
+        "PHP",
+        "Zend Framework",
+        "Apigee",
+        "JW Player",
+        "Ad Videum"
+      ],
+      "link": "arnoweb.github.io/projects-docs"
+    },
+    {
+      "slug": "12-cir",
+      "code": "WU-CIR",
+      "agency": "WILL UP DIGITAL · VISIOSCÈNE",
+      "label": "RÉFÉRENCE PROJET",
+      "sector": "Innovation · R&D",
+      "client": "Crédit Impôt Recherche",
+      "project": "Dossiers CIR 2012 et 2013, défendus au ministère de la Recherche",
+      "pitch": "J'ai rédigé le dossier d'innovation technique de Will Up Digital et je l'ai présenté à l'oral au ministère de la Recherche : le crédit d'impôt recherche a été obtenu.",
+      "role": "Chef de projet web · lead développeur back",
+      "period": "2012 → 2013",
+      "kpis": [
+        {
+          "icon": "calendar",
+          "value": "2",
+          "label": "dossiers : 2012 et 2013"
+        },
+        {
+          "icon": "flag",
+          "value": "Oral",
+          "label": "présentation au ministère"
+        },
+        {
+          "icon": "target",
+          "value": "Obtenu",
+          "label": "crédit d'impôt accordé"
+        }
+      ],
+      "management": [
+        "Rédaction du dossier d'innovation (projet R&D)",
+        "Présentation orale au ministère de la Recherche",
+        "Crédit d'impôt recherche obtenu pour l'entreprise"
+      ],
+      "tech": [
+        "Description des travaux techniques de l'équipe",
+        "Mise en avant de l'innovation des projets web et vidéo"
+      ],
+      "highlights": [
+        "CIR",
+        "R&D",
+        "Soutenance orale"
+      ],
+      "stack": [],
+      "link": "arnoweb.github.io/projects-docs"
+    },
+    {
+      "slug": "13-marque-blanche-ce",
+      "code": "WU-WHITE-LABEL",
+      "agency": "WILL UP DIGITAL · VISIOSCÈNE",
+      "sector": "Comités d'entreprise",
+      "client": "Billetterie en marque blanche",
+      "project": "Billetterie et invitations pour les comités d'entreprise",
+      "pitch": "Une plateforme de billetterie et d'invitations déclinée en marque blanche pour les comités d'entreprise, avec sa boutique de produits culturels.",
+      "role": "Chef de projet web · lead développeur back",
+      "period": "2012 → 2015",
+      "kpis": [
+        {
+          "icon": "globe",
+          "value": "15",
+          "label": "sites de CE : Carglass, Foot Locker…"
+        },
+        {
+          "icon": "layers",
+          "value": "50",
+          "label": "sites en marque blanche (boutique DVD)"
+        },
+        {
+          "icon": "users",
+          "value": "3 + 3",
+          "label": "développeurs France et Madagascar"
+        }
+      ],
+      "management": [
+        "Conception de la plateforme de billetterie et d'invitations",
+        "Déploiement des sites des comités d'entreprise",
+        "Management de l'équipe France et Madagascar"
+      ],
+      "tech": [
+        "Billetterie fondée sur l'API Ticketmaster, paiement Paybox",
+        "Boutique DVD en marque blanche pour 50 sites",
+        "Plugins WordPress dédiés pour 15 sites",
+        "Version mobile : WordPress headless vers Ionic"
+      ],
+      "highlights": [
+        "Marque blanche",
+        "Invitations",
+        "E-commerce"
+      ],
+      "stack": [
+        "Zend Framework",
+        "WordPress",
+        "Ticketmaster API",
+        "Paybox",
+        "Ionic"
+      ],
+      "link": "arnoweb.github.io/projects-docs"
+    },
+    {
+      "slug": "20-ffsa",
+      "code": "ZR-FFSA",
+      "agency": "ZONE ROUGE",
+      "sector": "Sport automobile",
+      "client": "FFSA",
+      "project": "ffsa.org et ses sites satellites",
+      "pitch": "Le site de la Fédération Française du Sport Automobile, toutes rubriques, et ses sites satellites : Rallye Jeunes, Autosport Academy, Web TV.",
+      "role": "Développeur full stack et chef de projet",
+      "period": "2005 → 2012",
+      "kpis": [
+        {
+          "icon": "calendar",
+          "value": "7 ans",
+          "label": "janvier 2005 → février 2012"
+        },
+        {
+          "icon": "flag",
+          "value": "Live",
+          "label": "Live Score des rallyes"
+        },
+        {
+          "icon": "globe",
+          "value": "4",
+          "label": "sites : FFSA, Rallye Jeunes, Academy, Web TV"
+        }
+      ],
+      "management": [
+        "Développeur full stack et chef de projet, dans une petite équipe",
+        "Toutes les rubriques de ffsa.org",
+        "Cahiers des charges fonctionnels et techniques",
+        "Formation des équipes de la fédération au back-office"
+      ],
+      "tech": [
+        "Développement front et back en PHP",
+        "Live Score rallye en temps réel : flux XML / SOAP, XSD",
+        "Rallye Jeunes en e-commerce, Autosport Academy, Web TV",
+        "Maintenance des sites et des serveurs OVH"
+      ],
+      "highlights": [
+        "Full stack",
+        "Temps réel",
+        "Sites satellites"
+      ],
+      "stack": [
+        "PHP",
+        "XML",
+        "SOAP",
+        "XSD",
+        "OVH"
+      ],
+      "link": "ffsa.org"
+    },
+    {
+      "slug": "21-citroen",
+      "code": "ZR-CITROEN",
+      "agency": "ZONE ROUGE",
+      "sector": "Sport automobile",
+      "client": "Citroën Sport",
+      "project": "Site rallye WRC avec résultats en direct",
+      "pitch": "Le site rallye de Citroën Sport en championnat du monde WRC, avec les résultats des épreuves en direct.",
+      "role": "Développeur full stack et chef de projet",
+      "period": "",
+      "kpis": [
+        {
+          "icon": "flag",
+          "value": "Live",
+          "label": "résultats des rallyes en direct"
+        },
+        {
+          "icon": "globe",
+          "value": "WRC",
+          "label": "championnat du monde des rallyes"
+        },
+        {
+          "icon": "code",
+          "value": "Full stack",
+          "label": "front et back"
+        }
+      ],
+      "management": [
+        "Chef de projet et développeur full stack",
+        "Mise en place du site rallye WRC",
+        "Cahier des charges fonctionnel et technique"
+      ],
+      "tech": [
+        "Live results : flux XML / SOAP, XSD, PHP",
+        "Développement front et back du site"
+      ],
+      "highlights": [
+        "Temps réel",
+        "WRC"
+      ],
+      "stack": [
+        "PHP",
+        "XML",
+        "SOAP",
+        "XSD"
+      ],
       "link": "arnoweb.github.io/projects-docs"
     }
   ]
