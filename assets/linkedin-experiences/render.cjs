@@ -55,7 +55,7 @@ h1{font:700 60px/1.05 "JetBrains Mono",monospace;letter-spacing:-.01em;margin-to
 .role{position:absolute;right:0;top:26px;text-align:right;font:500 14px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 .role span{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--amber);font-size:15px;margin-bottom:6px}
 .role .ic{width:18px;height:18px}
-.kpis{position:absolute;left:64px;right:64px;top:428px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpis{position:absolute;left:64px;right:64px;top:428px;display:grid;gap:16px}
 .kpi{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:18px 20px;display:flex;gap:16px;align-items:center}
 .kpi .badge{width:52px;height:52px;border-radius:3px;display:grid;place-items:center;background:rgba(61,220,132,.08);border:1px solid #2a9d63;color:var(--accent);flex:none}
 .kpi .badge .ic{width:26px;height:26px}
@@ -78,7 +78,7 @@ li:before{content:">";position:absolute;left:0;top:0;font:700 16px/1.45 "JetBrai
 .foot .lnk{display:flex;align-items:center;gap:8px;color:var(--accent)}
 .foot .lnk .ic{width:17px;height:17px}
 </style></head><body>
-<div class="top"><span><b>ARNAUD.BRETON</b> // RÉFÉRENCE CLIENT · <span class="acc">${esc(it.code)}</span></span><span><span class="dot"></span>${esc(data.agency)} · ${val(it.period)}</span></div>
+<div class="top"><span><b>ARNAUD.BRETON</b> // RÉFÉRENCE CLIENT · <span class="acc">${esc(it.code)}</span></span><span><span class="dot"></span>${esc(data.agency)}${it.period ? " · " + val(it.period) : ""}</span></div>
 <div class="head">
   <div class="role"><span>${icon("briefcase")}${esc(it.role)}</span></div>
   <div class="kicker">${icon("target")}${esc(it.sector)}</div>
@@ -86,7 +86,7 @@ li:before{content:">";position:absolute;left:0;top:0;font:700 16px/1.45 "JetBrai
   <div class="project">${esc(it.project)}</div>
   <p class="pitch">${esc(it.pitch)}</p>
 </div>
-<div class="kpis">${it.kpis.map((k) => `<div class="kpi"><div class="badge">${icon(k.icon)}</div><div><b>${val(k.value)}</b><small>${esc(k.label)}</small></div></div>`).join("")}</div>
+<div class="kpis" style="grid-template-columns:repeat(${it.kpis.length},1fr)">${it.kpis.map((k) => `<div class="kpi"><div class="badge">${icon(k.icon)}</div><div><b>${val(k.value)}</b><small>${esc(k.label)}</small></div></div>`).join("")}</div>
 <div class="cols">
   <div class="col"><h2>${icon("flag")}<em>//</em> Gestion de projet</h2><ul>${it.management.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
     <div class="chips">${it.highlights.map((h) => `<span class="chip hl">${esc(h)}</span>`).join("")}</div></div>

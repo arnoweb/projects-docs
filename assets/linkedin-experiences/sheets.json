@@ -12,10 +12,21 @@
       "role": "Directeur de projets techniques (MOE)",
       "period": "2018 → 2025",
       "kpis": [
-        { "icon": "users", "value": "6", "label": "personnes dans l'équipe" },
-        { "icon": "calendar", "value": "7 ans", "label": "de direction technique" },
-        { "icon": "euro", "value": "BUDGET", "label": "budget géré" },
-        { "icon": "cycle", "value": "4 / an", "label": "releases trimestrielles" }
+        {
+          "icon": "users",
+          "value": "6",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "calendar",
+          "value": "7 ans",
+          "label": "de direction technique"
+        },
+        {
+          "icon": "cycle",
+          "value": "4 / an",
+          "label": "releases trimestrielles"
+        }
       ],
       "management": [
         "Direction technique sous contrat de maintenance et d'évolution",
@@ -30,8 +41,22 @@
         "Appels billetterie réduits après la limite imposée en 2023",
         "Varnish, Redis, Elasticsearch, Cloudinary, tests de charge k6"
       ],
-      "highlights": ["Lancements de saison", "Abonnements", "SSO et social login", "Alertes places", "Programme digital", "Paris Opera Play"],
-      "stack": ["Laravel", "PHP 8.2", "TypeScript", "Secutix", "Varnish", "Elasticsearch"],
+      "highlights": [
+        "Lancements de saison",
+        "Abonnements",
+        "SSO et social login",
+        "Alertes places",
+        "Programme digital",
+        "Paris Opera Play"
+      ],
+      "stack": [
+        "Laravel",
+        "PHP 8.2",
+        "TypeScript",
+        "Secutix",
+        "Varnish",
+        "Elasticsearch"
+      ],
       "link": "arnoweb.github.io/projects-docs/opera/portfolio-architecture.html"
     },
     {
@@ -42,12 +67,23 @@
       "project": "louvre.fr · refonte complète en headless",
       "pitch": "Appel d'offres public gagné par Mazarine : nouvelle couche applicative, nouvelle infrastructure, puis maintenance d'un site qui fait des dizaines de millions de pages vues par an.",
       "role": "Directeur de projets techniques (MOE)",
-      "period": "PERIOD",
+      "period": "",
       "kpis": [
-        { "icon": "users", "value": "6", "label": "personnes dans l'équipe" },
-        { "icon": "flag", "value": "9", "label": "sprints pour le MVP" },
-        { "icon": "euro", "value": "BUDGET", "label": "budget géré" },
-        { "icon": "pen", "value": "37", "label": "contributeurs, 6 départements" }
+        {
+          "icon": "users",
+          "value": "6",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "flag",
+          "value": "9",
+          "label": "sprints pour le MVP"
+        },
+        {
+          "icon": "pen",
+          "value": "37",
+          "label": "contributeurs, 6 départements"
+        }
       ],
       "management": [
         "Dossier d'architecture partagé avec le musée et l'hébergeur, RACI par tâche",
@@ -62,8 +98,21 @@
         "Deux niveaux de cache : Varnish et Redis, recherche Elasticsearch",
         "Performance mesurée avec Lighthouse à chaque release, tests de charge"
       ],
-      "highlights": ["Appel d'offres public", "Headless", "RGAA 4 AA", "Migration de contenus", "Maintenance trimestrielle"],
-      "stack": ["Drupal", "Next.js", "React", "Varnish", "Redis", "GitLab CI"],
+      "highlights": [
+        "Appel d'offres public",
+        "Headless",
+        "RGAA 4 AA",
+        "Migration de contenus",
+        "Maintenance trimestrielle"
+      ],
+      "stack": [
+        "Drupal",
+        "Next.js",
+        "React",
+        "Varnish",
+        "Redis",
+        "GitLab CI"
+      ],
       "link": "arnoweb.github.io/projects-docs/louvre/portfolio-architecture.html"
     },
     {
@@ -74,12 +123,23 @@
       "project": "Plateforme headless multi-sites · Accor et LVMH",
       "pitch": "Le site du plus grand voilier du monde, sur la même plateforme que La Minerva, l'hôtel de la marque à Rome : présenter le yacht, ses itinéraires et ses cabines, et envoyer vers la réservation.",
       "role": "Directeur de projets techniques (MOE)",
-      "period": "PERIOD",
+      "period": "",
       "kpis": [
-        { "icon": "users", "value": "4", "label": "personnes dans l'équipe" },
-        { "icon": "calendar", "value": "1 an", "label": "de direction technique" },
-        { "icon": "euro", "value": "BUDGET", "label": "budget fixe, design to cost" },
-        { "icon": "globe", "value": "3", "label": "langues : EN, FR, IT" }
+        {
+          "icon": "users",
+          "value": "4",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "calendar",
+          "value": "1 an",
+          "label": "de direction technique"
+        },
+        {
+          "icon": "globe",
+          "value": "3",
+          "label": "langues : EN, FR, IT"
+        }
       ],
       "management": [
         "Design to cost : chaque gabarit et module chiffré ligne à ligne, par rôle",
@@ -93,8 +153,20 @@
         "Prix et cabines synchronisés avec le moteur de réservation IBS iTravel",
         "Qualité : Storybook, Playwright, GitLab CI et SonarQube"
       ],
-      "highlights": ["Design to cost", "Multi-sites", "Moteur de réservation", "3 langues"],
-      "stack": ["Drupal 10", "Next.js 14", "TypeScript", "JSON Schema", "Playwright", "SonarQube"],
+      "highlights": [
+        "Design to cost",
+        "Multi-sites",
+        "Moteur de réservation",
+        "3 langues"
+      ],
+      "stack": [
+        "Drupal 10",
+        "Next.js 14",
+        "TypeScript",
+        "JSON Schema",
+        "Playwright",
+        "SonarQube"
+      ],
       "link": "arnoweb.github.io/projects-docs/silenseas/portfolio-architecture.html"
     },
     {
@@ -107,10 +179,21 @@
       "role": "Chef de projet technique, côté Mazarine",
       "period": "2016 → 2017",
       "kpis": [
-        { "icon": "users", "value": "5", "label": "personnes dans l'équipe" },
-        { "icon": "calendar", "value": "14 mois", "label": "avril 2016 → mai 2017" },
-        { "icon": "euro", "value": "BUDGET", "label": "budget géré" },
-        { "icon": "building", "value": "20", "label": "hôtels, 3 langues" }
+        {
+          "icon": "users",
+          "value": "5",
+          "label": "personnes dans l'équipe"
+        },
+        {
+          "icon": "calendar",
+          "value": "14 mois",
+          "label": "avril 2016 → mai 2017"
+        },
+        {
+          "icon": "building",
+          "value": "20",
+          "label": "hôtels, 3 langues"
+        }
       ],
       "management": [
         "Livraison en lots : maquettes, spécifications, validation, recette client",
@@ -125,8 +208,20 @@
         "Prix « à partir de » calculés chaque nuit sur six mois",
         "Réservation et paiement dans le tunnel Accor en marque blanche"
       ],
-      "highlights": ["E-commerce", "3 parcours de réservation", "SEO préservé", "Objectif < 2 s"],
-      "stack": ["Drupal 8", "PHP", "MySQL", "Accor API", "Jenkins", "Drush"],
+      "highlights": [
+        "E-commerce",
+        "3 parcours de réservation",
+        "SEO préservé",
+        "Objectif < 2 s"
+      ],
+      "stack": [
+        "Drupal 8",
+        "PHP",
+        "MySQL",
+        "Accor API",
+        "Jenkins",
+        "Drush"
+      ],
       "link": "arnoweb.github.io/projects-docs/thalassa/portfolio-architecture.html"
     },
     {
@@ -139,10 +234,21 @@
       "role": "Chef de projet technique",
       "period": "2016",
       "kpis": [
-        { "icon": "users", "value": "4", "label": "développeurs" },
-        { "icon": "globe", "value": "40+", "label": "pays, 7 langues" },
-        { "icon": "euro", "value": "BUDGET", "label": "budget géré" },
-        { "icon": "flag", "value": "27.09", "label": "mise en ligne 2016" }
+        {
+          "icon": "users",
+          "value": "4",
+          "label": "développeurs"
+        },
+        {
+          "icon": "globe",
+          "value": "40+",
+          "label": "pays, 7 langues"
+        },
+        {
+          "icon": "flag",
+          "value": "27.09",
+          "label": "mise en ligne 2016"
+        }
       ],
       "management": [
         "Spécifications d'intégration partagées avec YNAP et OTB",
@@ -156,8 +262,18 @@
         "API de menu et de recherche lues par YNAP pour l'en-tête commun",
         "Menus et pieds de page localisés marché par marché"
       ],
-      "highlights": ["Un domaine, deux plateformes", "40+ pays", "Bascule coordonnée"],
-      "stack": ["Drupal 8", "AWS", "Akamai", "REST API", "YNAP"],
+      "highlights": [
+        "Un domaine, deux plateformes",
+        "40+ pays",
+        "Bascule coordonnée"
+      ],
+      "stack": [
+        "Drupal 8",
+        "AWS",
+        "Akamai",
+        "REST API",
+        "YNAP"
+      ],
       "link": "arnoweb.github.io/projects-docs/margiela/portfolio-architecture.html"
     },
     {
@@ -168,12 +284,23 @@
       "project": "Art of Collaboration · plateforme des artistes de la marque",
       "pitch": "Une expérience digitale autour des artistes de la maison : le livre Art of Collaboration mis en ligne, intégré à l'écosystème YOOX de la marque.",
       "role": "Chef de projet technique",
-      "period": "PERIOD",
+      "period": "2015",
       "kpis": [
-        { "icon": "users", "value": "4", "label": "développeurs" },
-        { "icon": "calendar", "value": "DURATION", "label": "de projet" },
-        { "icon": "euro", "value": "BUDGET", "label": "budget géré" },
-        { "icon": "layers", "value": "100 %", "label": "front : JS et CSS" }
+        {
+          "icon": "users",
+          "value": "4",
+          "label": "développeurs"
+        },
+        {
+          "icon": "calendar",
+          "value": "2015",
+          "label": "année du projet"
+        },
+        {
+          "icon": "layers",
+          "value": "100 %",
+          "label": "front : JS et CSS"
+        }
       ],
       "management": [
         "Gestion technique du projet, du cahier des charges à la mise en ligne",
@@ -187,8 +314,17 @@
         "Lecteur PDF du livre Art of Collaboration",
         "Expérience front en JavaScript, CSS et HTML"
       ],
-      "highlights": ["Lookbook digital", "Artistes de la maison", "Intégration YOOX"],
-      "stack": ["WordPress", "YOOX YLanding", "JavaScript", "CSS"],
+      "highlights": [
+        "Lookbook digital",
+        "Artistes de la maison",
+        "Intégration YOOX"
+      ],
+      "stack": [
+        "WordPress",
+        "YOOX YLanding",
+        "JavaScript",
+        "CSS"
+      ],
       "link": "arnoweb.github.io/projects-docs"
     }
   ]
