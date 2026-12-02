@@ -431,7 +431,9 @@ const platformGroups = [
           en: "Technical direction of the Thalassa platform, which presents and sells the brand's sea and spa care programs, connected to hospitality and payment APIs.",
           fr: "Direction technique de la plateforme Thalassa, qui présente et vend les programmes de soins de la marque, connectée aux API hôtelières et de paiement."
         },
-        stack: [{ en: "Hospitality APIs", fr: "API hôtelières" }, "Stripe"]
+        stack: [{ en: "Hospitality APIs", fr: "API hôtelières" }, "Stripe"],
+        docsUrl: "thalassa/portfolio-business-value.html",
+        architectureUrl: "thalassa/portfolio-architecture.html"
       }
     ]
   }
@@ -619,8 +621,9 @@ function renderPlatformProjects() {
       </dl>
       <p class="lab-desc">${tr(p.description)}</p>
       ${p.stack && p.stack.length ? `<div class="tech-tags lab-tags">${tags(p.stack)}</div>` : ""}
-      ${p.architectureUrl ? `<div class="card-links card-links--icons" style="border-top: none; padding-top: 8px; margin-top: 8px;">
-        ${cardLink("architecture", t("linkArchitecture"), t("linkArchitectureTitle"), `href="${p.architectureUrl}" target="_blank" rel="noopener"`)}
+      ${p.architectureUrl || p.docsUrl ? `<div class="card-links card-links--icons" style="border-top: none; padding-top: 8px; margin-top: 8px;">
+        ${p.docsUrl ? cardLink("value", t("linkValue"), t("linkValueTitle"), `href="${p.docsUrl}" target="_blank" rel="noopener"`) : ""}
+        ${p.architectureUrl ? cardLink("architecture", t("linkArchitecture"), t("linkArchitectureTitle"), `href="${p.architectureUrl}" target="_blank" rel="noopener"`) : ""}
       </div>` : ""}
     </article>
   `;

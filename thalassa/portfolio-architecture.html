@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thalassa Sea &amp; Spa · Architecture | ARNAUD.BRETON</title>
+  <meta name="description" content="Thalassa Sea & Spa: technical architecture of the thalassa.com e-commerce platform, a Drupal 8 site priced from AccorHotels' web services and handing off to Accor's white-label booking flow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Diagram styles: colours come from the portfolio tokens */
+    .dg text { font-family: var(--font-mono); fill: var(--text-dim); font-size: 10px; }
+    .dg .t { fill: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .dg .ta { fill: var(--accent); font-size: 11px; font-weight: 700; }
+    .dg .tb { fill: var(--accent-amber); font-size: 9.5px; letter-spacing: .06em; }
+    .dg .lbl { fill: var(--accent-amber); font-size: 9.5px; }
+    .dg .box { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+    .dg .box-a { fill: var(--bg); stroke: var(--accent-dim); stroke-width: 1.2; }
+    .dg .zone { fill: none; stroke: var(--border-soft); stroke-dasharray: 4 4; }
+    .dg .ln { stroke: var(--accent); stroke-width: 1.3; fill: none; }
+    .dg .ln-d { stroke: var(--text-faint); stroke-width: 1.2; fill: none; stroke-dasharray: 3 3; }
+    .dg .ah { fill: var(--accent); }
+    .dg .ah-d { fill: var(--text-faint); }
+  </style>
+  <script>
+    // Theme before first paint (no flash): saved choice, else the system preference.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="header-brand"><span class="name">ARNAUD.BRETON</span></div>
+  </header>
+
+  <main class="doc-page">
+    <a href="../index.html#platforms" class="doc-back-link">&larr; BACK TO PORTFOLIO</a>
+    <div class="doc-kicker">// PLATFORM PROJECTS: MZ-ACCOR · HOSPITALITY</div>
+    <h1 class="doc-title">THALASSA SEA &amp; SPA <span class="mono" style="color: var(--text-dim);">// ARCHITECTURE</span></h1>
+    <p class="doc-lede">The redesign of thalassa.com as an e-commerce platform: a Drupal 8 site that
+    holds the catalogue, takes its prices and availability from AccorHotels' web services, and hands
+    every booking to Accor's white-label booking flow.</p>
+    <div class="doc-badges">
+      <span class="tag-chip">Drupal 8 · PHP</span>
+      <span class="tag-chip">MySQL</span>
+      <span class="tag-chip">Accor API Management</span>
+      <span class="tag-chip">White-label booking</span>
+      <span class="tag-chip">Guzzle · parallel calls</span>
+      <span class="tag-chip">FR · EN · IT</span>
+      <span class="tag-chip">Jenkins · Drush</span>
+    </div>
+
+    <div class="doc-tabs" role="tablist" aria-label="Architecture views">
+      <button class="doc-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">01 · Overview</button>
+      <button class="doc-tab" role="tab" id="tab-arch" aria-controls="arch" aria-selected="false" tabindex="-1">02 · Architecture</button>
+      <button class="doc-tab" role="tab" id="tab-prices" aria-controls="prices" aria-selected="false" tabindex="-1">03 · Prices &amp; performance</button>
+      <button class="doc-tab" role="tab" id="tab-delivery" aria-controls="delivery" aria-selected="false" tabindex="-1">04 · Delivery &amp; go-live</button>
+    </div>
+
+    <!-- ============================== 01 OVERVIEW ============================== -->
+    <div class="doc-panel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">The project</h2>
+        <p>Thalassa Sea &amp; Spa is the wellness brand of the AccorHotels group: sea and spa hotels
+        where guests book a stay together with a care programme. Mazarine Digital rebuilt
+        thalassa.com as the brand's new e-commerce platform, fully responsive, in French, English
+        and Italian.</p>
+        <p>The work was split between two companies. Mazarine built the site, the back office and
+        the whole buying journey up to the product page. AccorHotels provided the booking and
+        payment flow, in white label, and the web services behind prices and availability. I was
+        the <strong>technical project manager</strong> on the Mazarine side, with a team of
+        <strong>5 people</strong>, and wrote the integration documentation for Accor's services.</p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-card-tag">MAZARINE</div>
+            <div class="doc-card-title">Site &amp; back office</div>
+            <p>Drupal 8 platform, catalogue, search, product pages and the integration of Accor's
+            services.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">ACCORHOTELS</div>
+            <div class="doc-card-title">Booking &amp; services</div>
+            <p>Prices, availability and hotel data through API Management, and the white-label
+            booking and payment flow.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">THALASSA</div>
+            <div class="doc-card-title">Contributors</div>
+            <p>The brand's teams enrich the hotel catalogue and edit pages and offers in the back
+            office.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">PARTNERS</div>
+            <div class="doc-card-title">Testing &amp; SEO</div>
+            <p>Cognizant for end-to-end acceptance testing, Vanksen for SEO, tagging plans and rich
+            snippets.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Three ways to book</h2>
+        <p>A thalasso stay is more than a hotel night: a room, a care programme and a length of stay
+        have to be priced together. The booking engine on every page offers three paths:</p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-card-tag">TAB 1</div>
+            <div class="doc-card-title">Thalasso stay</div>
+            <p>Hotel and care programme together, by theme or by duration.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">TAB 2</div>
+            <div class="doc-card-title">Hotel nights</div>
+            <p>Room only, handed straight to Accor's booking flow.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">TAB 3</div>
+            <div class="doc-card-title">Care à la carte</div>
+            <p>Care sessions booked without a hotel stay.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">The catalogue</h2>
+        <ul class="doc-check-list">
+          <li>20 sea and spa hotels: 14 in France and 6 abroad, in Italy, Morocco and Bahrain, under Sofitel, Pullman, MGallery, Novotel, Mercure and Ibis.</li>
+          <li>7 care themes, from fitness and relaxation to slimming, sport and health.</li>
+          <li>Stays by duration: short breaks of 1 to 3 nights, getaways of 4 to 5 and full weeks of 6 to 7.</li>
+          <li>Special offers, activities, a corporate section for seminars and an editorial "Thalassa world".</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ============================== 02 ARCHITECTURE ============================== -->
+    <div class="doc-panel" role="tabpanel" id="arch" aria-labelledby="tab-arch" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">One site, priced by the group's systems</h2>
+        <div class="doc-diagram">
+          <svg class="dg" viewBox="0 0 760 430" role="img" aria-labelledby="ar-title ar-desc">
+            <title id="ar-title">thalassa.com architecture</title>
+            <desc id="ar-desc">Visitors reach the Drupal 8 site. Drupal imports hotel data from Accor, calls Accor API Management for best prices in a nightly batch and for availability in real time, and stores prices in its own entities. Login goes through AH Connect. When the visitor books, the site hands off to Accor's white-label booking and payment flow with URL parameters. Third-party services: TripAdvisor, Google Maps, Web Call Back, newsletter and analytics.</desc>
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="a1d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-d" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+
+            <rect class="box" x="10" y="160" width="110" height="64" rx="3"/>
+            <text class="t" x="22" y="182">VISITORS</text>
+            <text x="22" y="199">FR · EN · IT</text>
+            <text x="22" y="214">mobile &lt; 768px</text>
+
+            <rect class="zone" x="140" y="22" width="215" height="330" rx="3"/>
+            <text class="tb" x="150" y="16">MAZARINE · THALASSA.COM</text>
+            <rect class="box-a" x="155" y="40" width="185" height="190" rx="3"/>
+            <text class="ta" x="167" y="62">DRUPAL 8 SITE</text>
+            <text x="167" y="81">PHP 5.6 · Apache · MySQL</text>
+            <text x="167" y="97">catalogue + back office</text>
+            <text x="167" y="113">search, results, product</text>
+            <text x="167" y="129">promotions, menus</text>
+            <text class="lbl" x="167" y="153">price entities</text>
+            <text x="167" y="169">best price per care</text>
+            <text x="167" y="185">and hotel, 6 months</text>
+            <text class="lbl" x="167" y="209">queues + cron</text>
+            <rect class="box" x="155" y="250" width="185" height="88" rx="3"/>
+            <text class="t" x="167" y="272">DELIVERY</text>
+            <text x="167" y="290">Git, Jenkins job</text>
+            <text x="167" y="306">Drush over SSH</text>
+            <text x="167" y="322">dev, preprod, prod</text>
+
+            <line class="ln" x1="120" y1="192" x2="153" y2="192" marker-end="url(#a1)"/>
+
+            <rect class="zone" x="385" y="22" width="365" height="245" rx="3"/>
+            <text class="tb" x="395" y="16">ACCORHOTELS</text>
+            <rect class="box-a" x="400" y="40" width="170" height="98" rx="3"/>
+            <text class="ta" x="412" y="62">API MANAGEMENT</text>
+            <text x="412" y="81">periodbars: best price</text>
+            <text x="412" y="97">nightly batch</text>
+            <text x="412" y="113">availability: real time</text>
+            <text x="412" y="129">once dates are chosen</text>
+            <rect class="box" x="585" y="40" width="150" height="98" rx="3"/>
+            <text class="t" x="597" y="62">HOTEL DATA</text>
+            <text x="597" y="81">central catalogue</text>
+            <text x="597" y="97">imported into Drupal</text>
+            <text x="597" y="113">then enriched by</text>
+            <text x="597" y="129">Thalassa's teams</text>
+            <rect class="box-a" x="400" y="158" width="170" height="95" rx="3"/>
+            <text class="ta" x="412" y="180">WHITE-LABEL BOOKING</text>
+            <text x="412" y="199">rooms, options, guests</text>
+            <text x="412" y="215">payment</text>
+            <text x="412" y="231">"my bookings"</text>
+            <rect class="box" x="585" y="158" width="150" height="95" rx="3"/>
+            <text class="t" x="597" y="180">AH CONNECT</text>
+            <text x="597" y="199">login, iframe popin</text>
+            <text x="597" y="215">loyalty programme</text>
+
+            <path class="ln" d="M340 80 H370 V89 H398" marker-end="url(#a1)"/>
+            <text class="lbl" x="344" y="72">prices</text>
+            <path class="ln-d" d="M583 120 H578 V145 H350 V110 H342" marker-end="url(#a1d)"/>
+            <text class="lbl" x="446" y="152">migrate import</text>
+            <path class="ln" d="M340 205 H398" marker-end="url(#a1)"/>
+            <text class="lbl" x="343" y="184">hand-off</text>
+            <text class="lbl" x="343" y="197">URL params</text>
+
+            <rect class="zone" x="385" y="290" width="365" height="130" rx="3"/>
+            <text class="tb" x="395" y="284">THIRD-PARTY SERVICES</text>
+            <rect class="box" x="400" y="305" width="105" height="48" rx="3"/>
+            <text class="t" x="410" y="326">TRIPADVISOR</text>
+            <text x="410" y="342">hotel rating</text>
+            <rect class="box" x="515" y="305" width="105" height="48" rx="3"/>
+            <text class="t" x="525" y="326">GOOGLE MAPS</text>
+            <text x="525" y="342">custom maps</text>
+            <rect class="box" x="630" y="305" width="105" height="48" rx="3"/>
+            <text class="t" x="640" y="326">WEB CALLBACK</text>
+            <text x="640" y="342">click to call</text>
+            <rect class="box" x="400" y="362" width="160" height="48" rx="3"/>
+            <text class="t" x="410" y="383">ANALYTICS</text>
+            <text x="410" y="399">GTM · GA · XITI</text>
+            <rect class="box" x="575" y="362" width="160" height="48" rx="3"/>
+            <text class="t" x="585" y="383">NEWSLETTER</text>
+            <text x="585" y="399">and quote forms</text>
+            <path class="ln-d" d="M340 224 H362 V329 H398" marker-end="url(#a1d)"/>
+          </svg>
+          <div class="doc-diagram-caption">FIG. 1 · Drupal owns the catalogue and the journey up to the product page. Accor owns prices, availability, booking and payment.</div>
+        </div>
+        <ul class="doc-check-list" style="margin-top: 20px;">
+          <li>No card data on the site: booking and payment happen in Accor's flow, reached with the stay, hotel, dates and guests in the URL.</li>
+          <li>Listing pages read prices stored in Drupal, refreshed every night. Only the dated search calls Accor in real time.</li>
+          <li>Hotel data is imported from Accor's central catalogue, then completed in the back office.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Content model</h2>
+        <p>The back office had to let Thalassa's teams build rich pages without a developer, while
+        keeping prices out of their hands.</p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-card-tag">11 TYPES</div>
+            <div class="doc-card-title">Content types</div>
+            <p>Destinations, stays, care descriptions, special offers, offer landing pages,
+            activities and hubs.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">17 TYPES</div>
+            <div class="doc-card-title">Paragraphs</div>
+            <p>Reusable page blocks that editors stack to compose destination and editorial
+            pages.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">17 VOCABULARIES</div>
+            <div class="doc-card-title">Taxonomies</div>
+            <p>Care types, hotel amenities and services, used for filters and for the links
+            between pages.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">CUSTOM ENTITIES</div>
+            <div class="doc-card-title">Prices</div>
+            <p>Prices, stay offers and day offers, written by the batch, read by the listing
+            pages.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Stack</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+            <tbody>
+              <tr><td>CMS</td><td>Drupal 8, PHP 5.6, MySQL</td></tr>
+              <tr><td>Custom modules</td><td>Web services, period bars (best prices), product, search, promotions, queues, menus, hotel data import</td></tr>
+              <tr><td>Contrib modules</td><td>Paragraphs, Entityqueue, Metatag, Pathauto, Migrate Plus, Geolocation, Entity Browser, Dropzone, Linkit, content and config translation, REST</td></tr>
+              <tr><td>Accor services</td><td>API Management (prices, availability), hotel data, AH Connect login, white-label booking and payment</td></tr>
+              <tr><td>HTTP client</td><td>Guzzle 6, parallel requests</td></tr>
+              <tr><td>Servers</td><td>CentOS, Apache with rewrite and gzip</td></tr>
+              <tr><td>Third parties</td><td>TripAdvisor, Google Maps, Web Callback, GTM, Google Analytics, XITI</td></tr>
+              <tr><td>Delivery</td><td>Git, Jenkins, Drush, Redmine</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== 03 PRICES & PERFORMANCE ============================== -->
+    <div class="doc-panel" role="tabpanel" id="prices" aria-labelledby="tab-prices" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Two calls, two strategies</h2>
+        <p>Every page shows prices, but only one page needs them live. We split the work between a
+        nightly batch and a real-time call:</p>
+        <div class="doc-diagram">
+          <svg class="dg" viewBox="0 0 760 210" role="img" aria-labelledby="pr-title pr-desc">
+            <title id="pr-title">Price and availability flows</title>
+            <desc id="pr-desc">Every night, a batch calls the periodbars service once per care programme and hotel, gets the best price over six months and stores it in Drupal price entities. Destination, stay, theme and duration pages read those stored prices. When a visitor picks dates, the results page calls the availability service in real time, in parallel for several hotels, then the product page hands off to Accor's booking flow.</desc>
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <text class="tb" x="10" y="16">EVERY NIGHT</text>
+            <rect class="box" x="10" y="25" width="150" height="60" rx="3"/>
+            <text class="t" x="22" y="47">BATCH · QUEUE</text>
+            <text x="22" y="65">care × hotel</text>
+            <rect class="box-a" x="200" y="25" width="170" height="60" rx="3"/>
+            <text class="ta" x="212" y="47">PERIODBARS</text>
+            <text x="212" y="65">best price, 6 months</text>
+            <rect class="box" x="410" y="25" width="150" height="60" rx="3"/>
+            <text class="t" x="422" y="47">PRICE ENTITIES</text>
+            <text x="422" y="65">stored in Drupal</text>
+            <rect class="box" x="600" y="25" width="150" height="60" rx="3"/>
+            <text class="t" x="612" y="47">LISTING PAGES</text>
+            <text x="612" y="65">"from €…" prices</text>
+            <line class="ln" x1="160" y1="55" x2="198" y2="55" marker-end="url(#a2)"/>
+            <line class="ln" x1="370" y1="55" x2="408" y2="55" marker-end="url(#a2)"/>
+            <line class="ln" x1="560" y1="55" x2="598" y2="55" marker-end="url(#a2)"/>
+
+            <text class="tb" x="10" y="121">WHEN THE VISITOR PICKS DATES</text>
+            <rect class="box" x="10" y="130" width="150" height="60" rx="3"/>
+            <text class="t" x="22" y="152">BOOKING ENGINE</text>
+            <text x="22" y="170">dates, guests</text>
+            <rect class="box-a" x="200" y="130" width="170" height="60" rx="3"/>
+            <text class="ta" x="212" y="152">AVAILABILITY</text>
+            <text x="212" y="170">real time, in parallel</text>
+            <rect class="box" x="410" y="130" width="150" height="60" rx="3"/>
+            <text class="t" x="422" y="152">RESULTS · PRODUCT</text>
+            <text x="422" y="170">4-step product page</text>
+            <rect class="box-a" x="600" y="130" width="150" height="60" rx="3"/>
+            <text class="ta" x="612" y="152">ACCOR BOOKING</text>
+            <text x="612" y="170">white label</text>
+            <line class="ln" x1="160" y1="160" x2="198" y2="160" marker-end="url(#a2)"/>
+            <line class="ln" x1="370" y1="160" x2="408" y2="160" marker-end="url(#a2)"/>
+            <line class="ln" x1="560" y1="160" x2="598" y2="160" marker-end="url(#a2)"/>
+          </svg>
+          <div class="doc-diagram-caption">FIG. 2 · Listing pages never wait for the group's systems. Only the dated search does.</div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">A time budget for the results page</h2>
+        <p>The results page is the slowest moment of the journey: it asks Accor for live
+        availability across several hotels. The team set a target of <strong>under 2 seconds</strong> and
+        split it between the three parties: 500 ms for the API, 500 ms for our server and 1 second
+        for the browser. Then we worked on each part.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Lighter answers from the API</h2>
+        <p>The first availability answers returned far more data than the pages used. The feed was
+        cut down to the fields the site needed:</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Request</th><th>Before</th><th>After</th></tr></thead>
+            <tbody>
+              <tr><td>Product feed, 1 hotel, 1 night</td><td>2.86 MB</td><td>137 KB</td></tr>
+              <tr><td>Results list, 4 hotels, 7 nights</td><td>14.2 MB</td><td>16 KB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 18px;">We also moved to the newer version of the API, chosen for its
+        response times.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Parallel calls</h2>
+        <p>Calling hotels one after the other added up their response times. A proof of concept with
+        Guzzle's concurrent requests, which I co-wrote, measured the gain on a search over 4
+        hotels:</p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-card-tag">SEQUENTIAL</div>
+            <div class="doc-card-title">14.7 s</div>
+            <p>Each hotel waits for the previous answer.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">PARALLEL</div>
+            <div class="doc-card-title">8.6 s · −42%</div>
+            <p>All hotels are queried at once.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-tag">FIRST RESULT</div>
+            <div class="doc-card-title">3.4 s</div>
+            <p>The first hotels can be shown while the others answer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Measured before launch</h2>
+        <ul class="doc-check-list">
+          <li>Page timings measured before launch: the product page went from 1.5 s to 0.9 s after gzip and JS/CSS minification.</li>
+          <li>A load test of 1,000 virtual users on the French home page, over 20 minutes, to find where response times start to climb.</li>
+          <li>An Accor security audit before go-live, which confirmed that security good practices were applied.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ============================== 04 DELIVERY & GO-LIVE ============================== -->
+    <div class="doc-panel" role="tabpanel" id="delivery" aria-labelledby="tab-delivery" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Delivered in lots</h2>
+        <p>After UX workshops and an interactive prototype in spring 2016, development started in
+        April 2016. Each lot went through mock-ups, specifications, client validation and
+        sign-off.</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Lot</th><th>Scope</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Home page, navigation, booking engine, results page, product page, special offers, room-only and care-only search</td></tr>
+              <tr><td>2</td><td>Destination (hotel) page, stay page</td></tr>
+              <tr><td>3</td><td>Destinations hub, stays hub, theme page, duration page</td></tr>
+              <tr><td>4</td><td>Corporate section, Thalassa world editorial module, quote and newsletter forms, secondary pages</td></tr>
+              <tr><td>5</td><td>Activities hub and activity pages</td></tr>
+              <tr><td>6</td><td>After launch: Web Callback, rate ordering, multi-offer stays, SEO footers, preferential codes, analytics data layer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Acceptance in five passes</h2>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Internal acceptance</div>
+            <div class="doc-step-desc">Mazarine tested each lot on its own environments, with
+            tickets tracked in Redmine.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">Thalassa acceptance</div>
+            <div class="doc-step-desc">The brand's teams tested the site and its back office,
+            January to February 2017.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">End-to-end tests</div>
+            <div class="doc-step-desc">Cognizant tested full journeys, from the Thalassa site
+            through Accor's booking and payment flow.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">04</div><div>
+            <div class="doc-step-title">SEO and tagging</div>
+            <div class="doc-step-desc">Vanksen checked meta tags, URL rewrites, redirects, sitemap
+            and rich snippets. Accor checked the analytics tags.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">05</div><div>
+            <div class="doc-step-title">Security audit</div>
+            <div class="doc-step-desc">Accor reviewed the site against its rules for group
+            sites before opening it to the public.</div></div></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Keeping search rankings</h2>
+        <ul class="doc-check-list">
+          <li>301 redirects from every old URL to its new page.</li>
+          <li>Schema.org rich snippets: DaySpa on destination pages, Product on care pages.</li>
+          <li>Results and product pages set to noindex, follow, so search engines index the stable pages, not every date combination.</li>
+          <li>Meta tags, rewritten URLs and a sitemap in the three languages.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Go-live and after</h2>
+        <p>The production APIs were delivered at the start of March 2017. Thalassa's teams were
+        trained on the back office, entered their content, and the site went live in spring 2017.
+        A sixth lot followed until May 2017 with conversion features such as the Web Callback and
+        preferential codes. Later in 2017, a Google Analytics event plan covered 74 events across
+        11 page templates.</p>
+      </section>
+    </div>
+
+    <div class="doc-footer-links">
+      <a href="portfolio-business-value.html" class="btn btn-secondary">[ BUSINESS VALUE ]</a>
+      <a href="https://www.thalassa.com" target="_blank" rel="noopener" class="btn btn-secondary">[ LIVE SITE ]</a>
+      <a href="../index.html#platforms" class="btn btn-secondary">[ ALL PLATFORM PROJECTS ]</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>ARNAUD.BRETON · TECH PORTFOLIO SYSTEM</div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.doc-tab'));
+      function show(id, focus) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
+        if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          var next = tabs[(i + d + tabs.length) % tabs.length];
+          show(next.getAttribute('aria-controls'), true);
+        });
+      });
+      var initial = location.hash.slice(1);
+      if (['overview', 'arch', 'prices', 'delivery'].indexOf(initial) !== -1) show(initial);
+    })();
+  </script>
+</body>
+</html>

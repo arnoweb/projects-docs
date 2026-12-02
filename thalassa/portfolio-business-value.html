@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thalassa Sea &amp; Spa · Business Value | ARNAUD.BRETON</title>
+  <meta name="description" content="Thalassa Sea & Spa: business value of the thalassa.com e-commerce platform, selling thalasso stays for 20 AccorHotels sea and spa hotels in three languages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    // Theme before first paint (no flash): saved choice, else the system preference.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="header-brand"><span class="name">ARNAUD.BRETON</span></div>
+  </header>
+
+  <main class="doc-page">
+    <a href="../index.html#platforms" class="doc-back-link">&larr; BACK TO PORTFOLIO</a>
+    <div class="doc-kicker">// PLATFORM PROJECTS: MZ-ACCOR · HOSPITALITY</div>
+    <h1 class="doc-title">THALASSA SEA &amp; SPA <span class="mono" style="color: var(--text-dim);">// BUSINESS VALUE</span></h1>
+    <p class="doc-lede">Selling a thalasso stay online: a room, a care programme and a length of stay,
+    priced from the hotel group's systems, for 20 hotels and in three languages.</p>
+    <div class="doc-badges">
+      <span class="tag-chip">E-commerce</span>
+      <span class="tag-chip">Hospitality</span>
+      <span class="tag-chip">Wellness</span>
+      <span class="tag-chip">Multilingual</span>
+      <span class="tag-chip">AccorHotels</span>
+    </div>
+
+    <div class="doc-grid">
+      <div class="doc-card">
+        <div class="doc-card-tag">CATALOGUE</div>
+        <div class="doc-card-title">20 hotels</div>
+        <p>In France, Italy, Morocco and Bahrain.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-tag">MARKETS</div>
+        <div class="doc-card-title">3 languages</div>
+        <p>French, English and Italian, on one platform.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-tag">SALES</div>
+        <div class="doc-card-title">3 ways to book</div>
+        <p>Thalasso stay, hotel nights, or care sessions alone.</p>
+      </div>
+    </div>
+
+    <section class="doc-section">
+      <h2 class="doc-section-title">The challenge</h2>
+      <p>Thalassa Sea &amp; Spa is the wellness brand of AccorHotels. What it sells is harder to
+      put online than a hotel night: a stay combines a room, a care programme chosen among seven
+      themes, and a length that goes from a short break to a full week. Prices and availability
+      live in the group's central systems, and booking and payment must stay in Accor's own
+      flow. The brand needed an e-commerce site that could present all of this clearly and still
+      be run by its own teams.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="doc-section-title">The solution</h2>
+      <p>Mazarine Digital rebuilt thalassa.com on Drupal 8. The site holds the catalogue (hotels,
+      care programmes, stays, offers and activities), lets visitors browse it by need, by duration
+      or by destination, and shows a "from" price on every listing. Once the visitor picks dates,
+      the site asks Accor for live availability, builds the stay in a four-step product page, then
+      hands it to Accor's booking flow for payment.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="doc-section-title">What it brought</h2>
+      <ul class="doc-check-list">
+        <li>One platform for 20 hotels and three languages, where Thalassa's teams edit hotels, pages and offers without a developer.</li>
+        <li>Three entry points to sell: complete thalasso stays, hotel nights, and care sessions without a stay.</li>
+        <li>Prices on every listing page, computed every night from the group's best rates over six months, so browsing never waits for live calls.</li>
+        <li>Early-booking rates of 15 to 20% shown on the product page, next to the standard rate, to encourage booking ahead.</li>
+        <li>No payment data on the brand's site: booking and payment stay in Accor's flow, and the site passed the group's security audit before launch.</li>
+        <li>Search rankings protected during the move: redirects from every old page, rich snippets for spas and care programmes, and indexing kept on stable pages.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="doc-section-title">Faster where it counts</h2>
+      <p>The dated search is the moment a visitor decides to book, and the slowest one, since it
+      depends on the group's systems. The project set a target of under two seconds for the
+      results page and worked on every part of it:</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>What changed</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>Data received for a 4-hotel, 7-night search</td><td>14.2 MB</td><td>16 KB</td></tr>
+            <tr><td>Data received for a 1-hotel product page</td><td>2.86 MB</td><td>137 KB</td></tr>
+            <tr><td>4-hotel search, sequential vs parallel calls</td><td>14.7 s</td><td>8.6 s</td></tr>
+            <tr><td>Product page load, before and after optimisation</td><td>1.5 s</td><td>0.9 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="doc-section-title">Delivered step by step</h2>
+      <p>The site was built in five lots, each signed off by the client, then tested by Thalassa,
+      by Cognizant end to end, by Vanksen for SEO and by Accor for tagging and security. After
+      launch in spring 2017, a sixth lot added features to convert more visitors: a Web Callback
+      button to talk to an advisor, preferential codes, rate ordering and an analytics data
+      layer.</p>
+    </section>
+
+    <div class="doc-footer-links">
+      <a href="portfolio-architecture.html" class="btn btn-secondary">[ TECHNICAL ARCHITECTURE ]</a>
+      <a href="https://www.thalassa.com" target="_blank" rel="noopener" class="btn btn-secondary">[ LIVE SITE ]</a>
+      <a href="../index.html#platforms" class="btn btn-secondary">[ ALL PLATFORM PROJECTS ]</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>ARNAUD.BRETON · TECH PORTFOLIO SYSTEM</div>
+  </footer>
+</body>
+</html>
