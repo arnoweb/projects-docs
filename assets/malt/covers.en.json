@@ -1,0 +1,49 @@
+{
+  "role": "Senior AI Developer · AI Agents, RAG, MCP",
+  "items": [
+    {
+      "slug": "01-likyly",
+      "kicker": "Recommendation SaaS",
+      "title": "LIKYLY",
+      "value": "Personalized recommendations plugged into any catalog, added to your code by your AI assistant.",
+      "chips": ["FastAPI", "PyTorch · ALS", "Supabase", "pgvector", "MCP server"],
+      "status": "In production",
+      "image": "src/likyly-dresses.jpg",
+      "frame": "LIKYLY demo · dress shop",
+      "service": "A custom recommendation engine for your e-commerce site or media"
+    },
+    {
+      "slug": "02-skillzforest",
+      "kicker": "AI skills marketplace",
+      "title": "SKILLZFOREST",
+      "value": "In development: every skill goes through an automated security review (scanners, five LLM auditors, sandbox, judge).",
+      "chips": ["n8n", "Langfuse", "FastAPI", "Tauri / Rust"],
+      "status": "In development",
+      "image": "src/sf-trust-crop.jpg",
+      "frame": "SkillzForest · development build",
+      "service": "Multi-agent LLM pipelines, evaluated and observable"
+    },
+    {
+      "slug": "10-smartqonsumer",
+      "kicker": "CRM for retail brands",
+      "title": "SMARTQONSUMER",
+      "value": "A GS1 QR code on the product turns an anonymous shopper into a loyalty club member, then into a reachable email contact.",
+      "chips": ["GS1 Digital Link", "FastAPI", "PostgreSQL", "Next.js", "OCR"],
+      "status": "Live demo",
+      "image": "src/sq-home.jpg",
+      "frame": "smartqonsumer.com",
+      "service": "A custom CRM and loyalty club for products sold in stores"
+    },
+    {
+      "slug": "04-datatoform",
+      "kicker": "AI automation SaaS",
+      "title": "DATA TO FORM",
+      "value": "A spreadsheet becomes web forms filled in automatically, right in front of the user.",
+      "chips": ["Playwright", "ONNX embeddings", "LLM", "Docker · DigitalOcean"],
+      "status": "In production",
+      "image": "src/dtf.png",
+      "frame": "datatoform.com",
+      "service": "Automate repetitive data entry, even without an API"
+    }
+  ]
+}

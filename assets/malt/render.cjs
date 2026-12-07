@@ -1,13 +1,18 @@
 // Renders the Malt portfolio covers (1600x900 JPEG) from covers.json.
 // Usage: node assets/malt/render.cjs [slug]
+// English covers (Freelancer.com, Upwork...): COVERS_LANG=en node assets/malt/render.cjs -> covers-en/ from covers.en.json
 // Needs Playwright (resolved from PLAYWRIGHT_PATH or the ai-prefill-studio project) and Google Chrome.
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "/Users/arnaudbreton/Digital_projects/ai-prefill-studio/node_modules/playwright");
 
 const DIR = __dirname;
-const OUT = path.join(DIR, "covers");
-const data = JSON.parse(fs.readFileSync(path.join(DIR, "covers.json"), "utf8"));
+const LANG = process.env.COVERS_LANG === "en" ? "en" : "fr";
+const OUT = path.join(DIR, LANG === "en" ? "covers-en" : "covers");
+const data = JSON.parse(fs.readFileSync(path.join(DIR, LANG === "en" ? "covers.en.json" : "covers.json"), "utf8"));
+const T = LANG === "en"
+  ? { agents: "AI AGENTS", available: "AVAILABLE IN", service: "WHAT I CAN DO FOR YOU" }
+  : { agents: "AGENTS IA", available: "DISPONIBLE DANS", service: "CE QUE JE PEUX FAIRE POUR VOUS" };
 const only = process.argv[2];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -17,7 +22,7 @@ function diagram(d) {
   return `<div class="diagram">
     ${box(d.in[0], d.in[1], "io")}
     <div class="arrow"></div>
-    <div class="agents"><div class="agents-label">AGENTS IA</div>${d.steps.map((s, i) => `<div class="step"><i>${String(i + 1).padStart(2, "0")}</i>${esc(s)}</div>`).join("")}</div>
+    <div class="agents"><div class="agents-label">${T.agents}</div>${d.steps.map((s, i) => `<div class="step"><i>${String(i + 1).padStart(2, "0")}</i>${esc(s)}</div>`).join("")}</div>
     <div class="arrow"></div>
     ${box(d.out[0], d.out[1], "io out")}
   </div>`;
@@ -79,8 +84,8 @@ h1{font:700 70px/1.02 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-to
   <h1>${esc(item.title)}</h1>
   <p class="value">${esc(item.value)}</p>
   <div class="chips">${item.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
-  ${item.logos ? `<div class="logos"><small>DISPONIBLE DANS</small><div>${item.logos.map((l) => `<span class="logo">${fs.readFileSync(path.join(DIR, l.svg), "utf8").replace(/height="1em"/, 'height="44"').replace(/width="1em"/, 'width="44"').replace(/fill="currentColor"/, 'fill="#ffffff"')}<b>${esc(l.label)}</b>${l.note ? `<em${/revue|review/i.test(l.note) ? ' style="color:#FCD34D"' : ""}>${esc(l.note)}</em>` : ""}</span>`).join("")}</div></div>` : ""}
-  <div class="service"><small>CE QUE JE PEUX FAIRE POUR VOUS</small><p>${esc(item.service)}</p></div>
+  ${item.logos ? `<div class="logos"><small>${T.available}</small><div>${item.logos.map((l) => `<span class="logo">${fs.readFileSync(path.join(DIR, l.svg), "utf8").replace(/height="1em"/, 'height="44"').replace(/width="1em"/, 'width="44"').replace(/fill="currentColor"/, 'fill="#ffffff"')}<b>${esc(l.label)}</b>${l.note ? `<em${/revue|review/i.test(l.note) ? ' style="color:#FCD34D"' : ""}>${esc(l.note)}</em>` : ""}</span>`).join("")}</div></div>` : ""}
+  <div class="service"><small>${T.service}</small><p>${esc(item.service)}</p></div>
 </div>
 <div class="window"><div class="bar"><i></i><i></i><i></i><span>${esc(item.frame)}</span></div><div class="shot">${visual}</div></div>
 <div class="footer"><span><b>ARNAUD BRETON</b> · ${esc(data.role)}</span><span class="status">${esc(item.status)}</span></div>
