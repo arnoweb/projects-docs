@@ -41,7 +41,7 @@ const UI = {
     navContact: "CONTACT",
     roleTag: "TECH PORTFOLIO",
     systemOnline: "SYSTEM ONLINE",
-    heroKicker: "Available now",
+    heroKicker: "Available {monthYear}",
     heroDesc: "I design and build AI-powered products and agentic solutions, combining product engineering, AI coding agents, LLM workflows and business process automation, from concept to production.",
     heroCv: "&gt; VIEW MY RESUME (PDF)",
     heroExplore: "[ EXPLORE PROJECTS ]",
@@ -94,7 +94,7 @@ const UI = {
     navContact: "CONTACT",
     roleTag: "PORTFOLIO TECH",
     systemOnline: "SYSTÈME EN LIGNE",
-    heroKicker: "Disponible",
+    heroKicker: "Disponible {monthYear}",
     heroDesc: "Je conçois et je développe des produits et des solutions agentiques à base d'IA, en combinant ingénierie produit, agents de code IA, workflows LLM et automatisation des processus métier, de l'idée à la mise en production.",
     heroCv: "&gt; VOIR MON CV (PDF)",
     heroExplore: "[ VOIR LES PROJETS ]",
@@ -141,7 +141,11 @@ const UI = {
 };
 
 function t(key) {
-  return UI[LANG][key] ?? UI.en[key] ?? key;
+  const text = UI[LANG][key] ?? UI.en[key] ?? key;
+  if (!text.includes("{monthYear}")) return text;
+  // Current month and year, e.g. "décembre 2026" / "December 2026".
+  const monthYear = new Intl.DateTimeFormat(LANG === "fr" ? "fr-FR" : "en-GB", { month: "long", year: "numeric" }).format(new Date());
+  return text.replace("{monthYear}", monthYear);
 }
 
 // Status labels shown on the cards (the data keeps the English value).
