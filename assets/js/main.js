@@ -35,7 +35,7 @@ const UI = {
   en: {
     pageTitle: "ARNAUD.BRETON · Technical Project Director · Digital & AI",
     metaDescription: "Arnaud Breton's tech portfolio: technical project director in digital and AI, covering web platforms, business applications, agentic systems, generative AI, LLM and machine learning.",
-    heroRole: "Technical Project Director · Digital &amp; AI",
+    heroRole: "Technical Project Director<br>Digital &amp; AI",
     navAbout: "ABOUT ME",
     navAi: "AI PROJECTS",
     navPlatforms: "PLATFORM PROJECTS",
@@ -89,7 +89,7 @@ const UI = {
   fr: {
     pageTitle: "ARNAUD.BRETON · Directeur de projets techniques · Digital & IA",
     metaDescription: "Portfolio technologique d'Arnaud Breton, directeur de projets techniques en digital et IA : plateformes web, applications métier, systèmes agentiques, IA générative, LLM et machine learning.",
-    heroRole: "Directeur de projets techniques · Digital &amp; IA",
+    heroRole: "Directeur de projets techniques<br>Digital &amp; IA",
     navAbout: "À PROPOS",
     navAi: "PROJETS IA",
     navPlatforms: "PROJETS PLATEFORMES",
