@@ -254,6 +254,22 @@ button { font: inherit; cursor: pointer; }
 }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
+/* Booking button, right of the status pill (opens the Calendly popup) */
+.header-book {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #04120a;
+  transition: background .15s var(--ease);
+}
+.header-book:hover, .header-book:focus-visible { background: #4ee796; }
+
 .main-nav {
   display: flex;
   align-items: center;
@@ -285,7 +301,7 @@ button { font: inherit; cursor: pointer; }
   width: 36px; height: 32px;
   border-radius: var(--radius);
 }
-@media (max-width: 720px) {
+@media (max-width: 1020px) {
   .nav-toggle { display: block; }
   .main-nav {
     position: fixed;
@@ -327,12 +343,14 @@ button { font: inherit; cursor: pointer; }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
-@media (max-width: 720px) { .theme-toggle { order: 2; margin: 0 10px 0 0; } }
+@media (max-width: 1020px) { .theme-toggle { order: 2; margin: 0 10px 0 0; } }
 
 /* Light theme: details that are not driven by the tokens */
 :root[data-theme="light"] .scanline-overlay { display: none; }
 :root[data-theme="light"] .btn-primary { background: #000000; color: #ffffff; }
 :root[data-theme="light"] .btn-primary:hover { background: #2d2d2d; }
+:root[data-theme="light"] .header-book { background: #000000; border-color: #000000; color: #ffffff; }
+:root[data-theme="light"] .header-book:hover { background: #2d2d2d; }
 :root[data-theme="light"] .btn-secondary { color: #000000; border-color: #000000; }
 :root[data-theme="light"] .btn-secondary:hover { background: #000000; color: #ffffff; }
 :root[data-theme="light"] ::selection { background: #000000; color: #ffffff; }
@@ -371,9 +389,33 @@ button { font: inherit; cursor: pointer; }
 }
 .lang-switch button:hover { color: var(--accent); }
 .lang-switch button.is-active { color: var(--accent); border-color: var(--accent); }
-@media (max-width: 720px) {
+@media (max-width: 1020px) {
   .lang-switch { margin-left: auto; margin-right: 12px; }
   .nav-toggle { order: 3; }
+}
+
+/* ---- Header: what gives way, by width, so the booking button always fits ---- */
+.site-header .header-brand,
+.site-header .main-nav a { white-space: nowrap; }
+@media (max-width: 1340px) { .site-header .header-brand .role { display: none; } }
+@media (min-width: 1021px) and (max-width: 1200px) {
+  .site-header .status-pill { display: none; }
+  .site-header .main-nav { gap: 16px; }
+}
+@media (max-width: 720px) { .site-header .status-pill { display: none; } }
+@media (max-width: 560px) {
+  .site-header { padding: 0 16px; }
+  .site-header .header-brand { gap: 8px; }
+  .site-header .header-brand .name { font-size: 0.82rem; letter-spacing: 0; }
+  .header-book { padding: 4px 8px; }
+  .header-book-more { display: none; }
+  .site-header .lang-switch { margin-right: 6px; }
+  .site-header .theme-toggle { margin-right: 6px; }
+}
+@media (max-width: 380px) {
+  /* Only the other language stays: one tap switches */
+  .site-header .lang-switch span,
+  .site-header .lang-switch button.is-active { display: none; }
 }
 
 /* ---- Hero ------------------------------------------------------------------ */
