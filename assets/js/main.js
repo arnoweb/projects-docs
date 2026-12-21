@@ -41,7 +41,7 @@ const UI = {
     navPlatforms: "PLATFORM PROJECTS",
     navContact: "CONTACT",
     roleTag: "TECH PORTFOLIO",
-    systemOnline: "SYSTEM ONLINE",
+    systemOnline: "AVAILABLE · {today}",
     navBook: 'BOOK<span class="header-book-more"> A CALL</span>',
     heroKicker: "Available {monthYear}",
     heroDesc: "I design, build and lead web platforms, business applications and AI solutions. From scoping to production, I combine software architecture, development and project management to turn business needs into reliable, high-performing products.",
@@ -67,7 +67,7 @@ const UI = {
     bookCall: "[ BOOK A CALL ]",
     calendlyTitle: "BOOK A CALL · CALENDLY",
     footerSystem: "ARNAUD.BRETON · TECH PORTFOLIO SYSTEM",
-    footerStatus: "SYSTEM STATUS: ONLINE",
+    footerStatus: "AVAILABLE · {today}",
     projectId: "PROJECT ID",
     status: "STATUS",
     linkSite: "SITE", linkSiteTitle: "Live site",
@@ -96,7 +96,7 @@ const UI = {
     navPlatforms: "PROJETS PLATEFORMES",
     navContact: "CONTACT",
     roleTag: "PORTFOLIO TECH",
-    systemOnline: "SYSTÈME EN LIGNE",
+    systemOnline: "DISPONIBLE · {today}",
     navBook: 'RÉSERVER<span class="header-book-more"> UN ÉCHANGE</span>',
     heroKicker: "Disponible {monthYear}",
     heroDesc: "Je conçois, développe et pilote des plateformes web, des applications métier et des solutions d’IA. Du cadrage à la mise en production, je combine architecture logicielle, développement et gestion de projet pour transformer les besoins métier en produits fiables et performants.",
@@ -122,7 +122,7 @@ const UI = {
     bookCall: "[ RÉSERVER UN ÉCHANGE ]",
     calendlyTitle: "RÉSERVER UN ÉCHANGE · CALENDLY",
     footerSystem: "ARNAUD.BRETON · PORTFOLIO TECH",
-    footerStatus: "STATUT DU SYSTÈME : EN LIGNE",
+    footerStatus: "DISPONIBLE · {today}",
     projectId: "PROJET",
     status: "STATUT",
     linkSite: "SITE", linkSiteTitle: "Site en ligne",
@@ -145,11 +145,29 @@ const UI = {
 };
 
 function t(key) {
-  const text = UI[LANG][key] ?? UI.en[key] ?? key;
-  if (!text.includes("{monthYear}")) return text;
-  // Current month and year, e.g. "décembre 2026" / "December 2026".
-  const monthYear = new Intl.DateTimeFormat(LANG === "fr" ? "fr-FR" : "en-GB", { month: "long", year: "numeric" }).format(new Date());
-  return text.replace("{monthYear}", monthYear);
+  let text = UI[LANG][key] ?? UI.en[key] ?? key;
+  const locale = LANG === "fr" ? "fr-FR" : "en-GB";
+  if (text.includes("{monthYear}")) {
+    // Current month and year, e.g. "décembre 2026" / "December 2026".
+    text = text.replace("{monthYear}", new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date()));
+  }
+  if (text.includes("{today}")) {
+    // Today's date, e.g. "21 DÉC. 2026" / "21 DEC 2026".
+    text = text.replace("{today}", new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date()).toUpperCase());
+  }
+  return text;
+}
+
+// A page left open past midnight shows the new date (status pills, hero month).
+function refreshDatesAtMidnight() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+  setTimeout(() => {
+    document.querySelectorAll('[data-i18n="systemOnline"], [data-i18n="footerStatus"], [data-i18n="heroKicker"]').forEach((el) => {
+      el.innerHTML = t(el.dataset.i18n);
+    });
+    refreshDatesAtMidnight();
+  }, next - now);
 }
 
 // Status labels shown on the cards (the data keeps the English value).
@@ -933,6 +951,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupClickableCards();
   setupVideoModal();
   setupCalendlyModal();
+  refreshDatesAtMidnight();
   setupScrollReveal(); // cards are injected above, so reveal runs after render
   runBootSequence();
 
