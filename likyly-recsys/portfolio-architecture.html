@@ -51,6 +51,8 @@
     <div class="doc-badges">
       <span class="tag-chip">Python · FastAPI</span>
       <span class="tag-chip">PostgreSQL + pgvector</span>
+      <span class="tag-chip">Redis</span>
+      <span class="tag-chip">Typesense</span>
       <span class="tag-chip">Implicit ALS</span>
       <span class="tag-chip">MLflow</span>
       <span class="tag-chip">MCP</span>
@@ -73,8 +75,9 @@
         <div class="doc-grid">
           <div class="doc-card">
             <div class="doc-card-title">Connect a catalog</div>
-            <p>Shopify, a REST API, a CSV or JSON URL, a webhook, or the WooCommerce connector.
-            You choose which fields are used. Syncs are full, incremental or push.</p>
+            <p>Shopify, WooCommerce, PrestaShop, Magento, a REST API, a CSV or JSON URL, a
+            webhook or a CSV upload. You choose which fields are used. Syncs are full,
+            incremental or push.</p>
           </div>
           <div class="doc-card">
             <div class="doc-card-title">Placements</div>
@@ -99,8 +102,9 @@
           </div>
           <div class="doc-card">
             <div class="doc-card-title">Integrate anywhere</div>
-            <p>8 official SDKs (JS/TS, PHP, Python, Java, .NET, Go, Ruby, Rust), React components
-            and a WordPress connector, all generated from one OpenAPI contract.</p>
+            <p>10 official SDKs (JS/TS, PHP, Python, Java, .NET, Go, Ruby, Rust, Swift, Android)
+            and React components, all tested against one OpenAPI contract. A Shopify app and
+            WordPress, PrestaShop and Magento modules cover the main shop platforms.</p>
           </div>
         </div>
       </section>
@@ -147,6 +151,7 @@
               <tr><td>Public <code>pk_</code></td><td>Browser code</td><td>Recommendations and event tracking only</td></tr>
               <tr><td>Secret <code>sk_</code></td><td>Server side</td><td>Full access to the account</td></tr>
               <tr><td>Developer <code>lk_</code></td><td>The developer's machine, for the AI assistant</td><td>Data sources and placements, with scopes</td></tr>
+              <tr><td>Assistant OAuth token</td><td>Claude or ChatGPT, through <code>mcp.likyly.com</code></td><td>The workspace chosen at consent, read only if asked. Removing the assistant cuts its tokens at once</td></tr>
             </tbody>
           </table>
         </div>
@@ -164,6 +169,9 @@
         <strong>Claude Code</strong> (or Cursor) with an integration prompt. LIKYLY has no chat of
         its own: <strong>the developer's coding agent is the interface</strong>. It reads the
         project, calls LIKYLY's MCP tools and writes the integration into the codebase.</p>
+        <p>The same MCP server is also hosted at <code>mcp.likyly.com</code>. A merchant connects it
+        to Claude or ChatGPT with OAuth and asks, in a conversation, how the blocks perform or
+        which products to put forward. No key is copied by hand.</p>
       </section>
 
       <section class="doc-section">
@@ -331,11 +339,12 @@
       <section class="doc-section">
         <h2 class="doc-section-title">Runtime architecture</h2>
         <div class="doc-diagram">
-          <svg class="dg" viewBox="0 0 760 420" role="img" aria-labelledby="rt-title rt-desc">
+          <svg class="dg" viewBox="0 0 760 570" role="img" aria-labelledby="rt-title rt-desc">
             <title id="rt-title">LIKYLY runtime architecture</title>
-            <desc id="rt-desc">Client sites, catalog sources and AI assistants reach the recsys-api through Caddy and the APISIX gateway. The FastAPI service holds the placement engine, recommender, cache, ingestion and training. It stores everything in PostgreSQL with pgvector, tracks models in MLflow and DVC, authenticates accounts with Supabase and reports to Prometheus and Sentry.</desc>
+            <desc id="rt-desc">Client sites, catalog sources and AI assistants reach the recsys-api through Caddy and the APISIX gateway. The FastAPI service holds authentication, the placement engine, the recommender, ingestion, training, reports and retention. It stores everything in Supabase Postgres with pgvector, shares answers between processes through Redis, tracks models in MLflow and DVC, authenticates accounts and assistants with Supabase Auth, renders audited pages in an isolated Playwright container and reports to Prometheus and Sentry. Below, the documentation search of likyly.com: the browser asks the Next.js server, which queries Typesense with a search-only key.</desc>
             <defs>
               <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="a2d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-d" d="M0,0 L10,5 L0,10 z"/></marker>
             </defs>
             <text class="tb" x="10" y="22">CLIENTS</text>
             <text class="tb" x="215" y="22">EDGE</text>
@@ -344,26 +353,27 @@
 
             <rect class="box" x="10" y="40" width="170" height="90" rx="3"/>
             <text class="t" x="22" y="62">YOUR SITE / APP</text>
-            <text x="22" y="82">8 SDKs · React</text>
-            <text x="22" y="97">public key pk_</text>
-            <text x="22" y="112">getRec · events</text>
+            <text x="22" y="82">10 SDKs · React</text>
+            <text x="22" y="97">Shopify app + pixel</text>
+            <text x="22" y="112">public key pk_</text>
 
             <rect class="box" x="10" y="165" width="170" height="115" rx="3"/>
             <text class="t" x="22" y="187">CATALOG SOURCES</text>
-            <text x="22" y="207">Shopify · REST API</text>
-            <text x="22" y="222">CSV / JSON URL</text>
-            <text x="22" y="237">WooCommerce (push)</text>
-            <text x="22" y="252">webhook (push)</text>
-            <text x="22" y="267">CSV upload</text>
+            <text x="22" y="207">Shopify · WooCommerce</text>
+            <text x="22" y="222">PrestaShop · Magento</text>
+            <text x="22" y="237">REST API</text>
+            <text x="22" y="252">CSV / JSON URL</text>
+            <text x="22" y="267">webhook · CSV upload</text>
 
             <rect class="box" x="10" y="315" width="170" height="75" rx="3"/>
-            <text class="t" x="22" y="337">AI ASSISTANT · MCP</text>
-            <text x="22" y="357">developer key lk_</text>
-            <text x="22" y="372">sources · placements</text>
+            <text class="t" x="22" y="337">AI ASSISTANTS · MCP</text>
+            <text x="22" y="357">npx server: key lk_</text>
+            <text x="22" y="372">mcp.likyly.com: OAuth</text>
+            <text x="22" y="385">(Claude, ChatGPT)</text>
 
             <rect class="box-a" x="215" y="40" width="60" height="350" rx="3"/>
             <text class="ta" transform="translate(240 215) rotate(-90)" text-anchor="middle">CADDY (TLS) → APISIX</text>
-            <text transform="translate(258 215) rotate(-90)" text-anchor="middle">rate limit 20 req/s · burst 10</text>
+            <text transform="translate(258 215) rotate(-90)" text-anchor="middle">rate limits per IP and per key</text>
 
             <line class="ln" x1="180" y1="85" x2="213" y2="85" marker-end="url(#a2)"/>
             <line class="ln" x1="182" y1="222" x2="213" y2="222" marker-start="url(#a2)" marker-end="url(#a2)"/>
@@ -373,53 +383,90 @@
             <rect class="box-a" x="305" y="40" width="230" height="350" rx="3"/>
             <rect class="sub" x="318" y="52" width="204" height="40" rx="2"/>
             <text class="t" x="328" y="69">AUTH</text>
-            <text x="328" y="84">X-API-Key · scopes · per tenant</text>
+            <text x="328" y="84">API keys · OAuth · scopes</text>
             <rect class="sub" x="318" y="100" width="204" height="40" rx="2"/>
             <text class="t" x="328" y="117">PLACEMENT ENGINE</text>
-            <text x="328" y="132">strategy auto · filters</text>
+            <text x="328" y="132">auto · also bought · rules</text>
             <rect class="sub" x="318" y="148" width="204" height="40" rx="2"/>
             <text class="t" x="328" y="165">RECOMMENDER</text>
             <text x="328" y="180">content·ALS·hybrid·session</text>
             <rect class="sub" x="318" y="196" width="204" height="40" rx="2"/>
-            <text class="t" x="328" y="213">REC CACHE</text>
-            <text x="328" y="228">in-process, self-invalidating</text>
+            <text class="t" x="328" y="213">INGESTION &amp; SYNC</text>
+            <text x="328" y="228">full · incremental · push</text>
             <rect class="sub" x="318" y="244" width="204" height="40" rx="2"/>
-            <text class="t" x="328" y="261">INGESTION &amp; SYNC</text>
-            <text x="328" y="276">full · incremental · push</text>
+            <text class="t" x="328" y="261">TRAINING (background)</text>
+            <text x="328" y="276">promotion gate vs production</text>
             <rect class="sub" x="318" y="292" width="204" height="40" rx="2"/>
-            <text class="t" x="328" y="309">TRAINING (background)</text>
-            <text x="328" y="324">promotion gate vs production</text>
+            <text class="t" x="328" y="309">SITE AUDIT</text>
+            <text x="328" y="324">blocks graded, PDF report</text>
             <rect class="sub" x="318" y="340" width="204" height="40" rx="2"/>
-            <text class="t" x="328" y="357">MIGRATIONS</text>
-            <text x="328" y="372">idempotent SQL at startup</text>
+            <text class="t" x="328" y="357">REPORTS &amp; RETENTION</text>
+            <text x="328" y="372">PDF reports · 13-month purge</text>
 
-            <rect class="box-a" x="570" y="40" width="180" height="115" rx="3"/>
-            <text class="ta" x="582" y="62">POSTGRESQL</text>
-            <text class="ta" x="582" y="77">+ PGVECTOR</text>
-            <text x="582" y="97">catalog · events · clients</text>
-            <text x="582" y="112">embeddings (384-d)</text>
-            <text x="582" y="127">model versions</text>
-            <text x="582" y="142">scoped by client_id</text>
+            <rect class="box-a" x="570" y="40" width="180" height="88" rx="3"/>
+            <text class="ta" x="582" y="57">POSTGRES 17 + PGVECTOR</text>
+            <text x="582" y="75">Supabase · RLS closed</text>
+            <text x="582" y="90">catalog, events, vectors</text>
+            <text x="582" y="105">scoped by client_id</text>
+            <text x="582" y="120">daily encrypted backup</text>
 
-            <rect class="box" x="570" y="175" width="180" height="65" rx="3"/>
-            <text class="t" x="582" y="197">MLFLOW + DVC</text>
-            <text x="582" y="215">runs · model registry</text>
-            <text x="582" y="230">.npz model artefacts</text>
+            <rect class="box-a" x="570" y="138" width="180" height="50" rx="3"/>
+            <text class="ta" x="582" y="155">REDIS</text>
+            <text x="582" y="171">shared answers</text>
+            <text x="582" y="184">recently viewed items</text>
 
-            <rect class="box" x="570" y="260" width="180" height="60" rx="3"/>
-            <text class="t" x="582" y="282">SUPABASE AUTH</text>
-            <text x="582" y="300">likyly.com → /clients/me</text>
+            <rect class="box" x="570" y="198" width="180" height="42" rx="3"/>
+            <text class="t" x="582" y="215">MLFLOW + DVC</text>
+            <text x="582" y="231">runs · registry · artefacts</text>
 
-            <rect class="box" x="570" y="340" width="180" height="50" rx="3"/>
-            <text class="t" x="582" y="362">PROMETHEUS · SENTRY</text>
-            <text x="582" y="378">metrics · errors</text>
+            <rect class="box" x="570" y="250" width="180" height="42" rx="3"/>
+            <text class="t" x="582" y="267">SUPABASE AUTH</text>
+            <text x="582" y="283">accounts · assistant OAuth</text>
 
-            <line class="ln" x1="535" y1="97" x2="568" y2="97" marker-start="url(#a2)" marker-end="url(#a2)"/>
-            <line class="ln" x1="535" y1="207" x2="568" y2="207" marker-end="url(#a2)"/>
-            <line class="ln" x1="568" y1="290" x2="537" y2="290" marker-end="url(#a2)"/>
-            <line class="ln" x1="535" y1="365" x2="568" y2="365" marker-end="url(#a2)"/>
+            <rect class="box" x="570" y="302" width="180" height="42" rx="3"/>
+            <text class="t" x="582" y="319">AUDIT RENDERER</text>
+            <text x="582" y="335">Playwright · own container</text>
+
+            <rect class="box" x="570" y="354" width="180" height="36" rx="3"/>
+            <text class="t" x="582" y="369">PROMETHEUS · SENTRY</text>
+            <text x="582" y="383">metrics · errors</text>
+
+            <line class="ln" x1="537" y1="84" x2="568" y2="84" marker-start="url(#a2)" marker-end="url(#a2)"/>
+            <line class="ln" x1="537" y1="163" x2="568" y2="163" marker-start="url(#a2)" marker-end="url(#a2)"/>
+            <line class="ln" x1="535" y1="219" x2="568" y2="219" marker-end="url(#a2)"/>
+            <line class="ln" x1="568" y1="271" x2="537" y2="271" marker-end="url(#a2)"/>
+            <line class="ln" x1="535" y1="323" x2="568" y2="323" marker-end="url(#a2)"/>
+            <line class="ln" x1="535" y1="372" x2="568" y2="372" marker-end="url(#a2)"/>
+
+            <!-- Documentation search on likyly.com -->
+            <text class="tb" x="10" y="425">LIKYLY.COM · DOCUMENTATION SEARCH</text>
+            <rect class="box" x="10" y="437" width="170" height="80" rx="3"/>
+            <text class="t" x="22" y="459">DOCS READER</text>
+            <text x="22" y="479">likyly.com/docs</text>
+            <text x="22" y="494">search modal</text>
+            <text x="22" y="509">French or English</text>
+
+            <rect class="box-a" x="215" y="437" width="320" height="80" rx="3"/>
+            <text class="ta" x="229" y="459">LIKYLY.COM · NEXT.JS</text>
+            <text x="229" y="479">/api/docs-search, on the server</text>
+            <text x="229" y="494">search-only key, never sent to the browser</text>
+            <text x="229" y="509">filtered on the page's language</text>
+
+            <rect class="box-a" x="570" y="437" width="180" height="80" rx="3"/>
+            <text class="ta" x="582" y="459">TYPESENSE</text>
+            <text x="582" y="479">shared, no public port</text>
+            <text x="582" y="494">likyly_docs · FR / EN</text>
+            <text x="582" y="509">typo-tolerant search</text>
+
+            <line class="ln" x1="180" y1="477" x2="213" y2="477" marker-end="url(#a2)"/>
+            <line class="ln" x1="535" y1="477" x2="568" y2="477" marker-end="url(#a2)"/>
+            <text class="lbl" x="539" y="470">8108</text>
+
+            <path class="ln-d" d="M455 552 H 660 V 519" marker-end="url(#a2d)"/>
+            <text x="215" y="549">indexed by scripts/index-docs.mjs</text>
+            <text x="215" y="563">SSH tunnel, key limited to likyly_*</text>
           </svg>
-          <div class="doc-diagram-caption">FIG. 2 · One API service and one database. Embeddings live in Postgres, so there is no separate vector database to run.</div>
+          <div class="doc-diagram-caption">FIG. 2 · One API service and one database: embeddings live in Postgres, so there is no separate vector database to run. Redis shares answers between processes, and Typesense serves the documentation search of likyly.com.</div>
         </div>
       </section>
 
@@ -441,7 +488,7 @@
 
             <rect class="box-a" x="200" y="25" width="200" height="55" rx="3"/>
             <text class="ta" x="212" y="47">CONTENT MODEL</text>
-            <text x="212" y="65">TF-IDF + MiniLM, at ingestion</text>
+            <text x="212" y="65">TF-IDF + Granite, at ingestion</text>
             <rect class="box-a" x="200" y="140" width="200" height="55" rx="3"/>
             <text class="ta" x="212" y="162">COLLABORATIVE</text>
             <text x="212" y="180">implicit ALS, weighted events</text>
@@ -471,9 +518,12 @@
         <div class="doc-steps">
           <div class="doc-step"><div class="doc-step-num">01</div><div>
             <div class="doc-step-title">Content-based</div>
-            <div class="doc-step-desc">TF-IDF similarity combined with sentence-transformer
-            embeddings (all-MiniLM-L12-v2, 384 dimensions) stored in pgvector. They are computed
-            when a product is ingested, so a new product can be recommended right away.</div></div></div>
+            <div class="doc-step-desc">TF-IDF similarity combined with multilingual embeddings
+            (granite-embedding-107m-multilingual, 384 dimensions) stored in pgvector. The model is
+            cut down to its French and English vocabulary (129 MB instead of 1 GB, same vectors), so
+            it fits a 2 GB server and reads French catalogs 11 to 12 % better than the English-only
+            model it replaced. Embeddings are computed when a product is ingested, so a new product
+            can be recommended right away.</div></div></div>
           <div class="doc-step"><div class="doc-step-num">02</div><div>
             <div class="doc-step-title">Collaborative</div>
             <div class="doc-step-desc">Implicit ALS on real interactions: a purchase weighs more
@@ -490,9 +540,9 @@
             live only if it beats the production version.</div></div></div>
           <div class="doc-step"><div class="doc-step-num">05</div><div>
             <div class="doc-step-title">Cache</div>
-            <div class="doc-step-desc">Anonymous answers for a product page are cached per
-            placement. The cache empties itself when the placement or the catalog changes. Each
-            call still gets its own <code>recommendation_id</code>, so attribution is not affected.</div></div></div>
+            <div class="doc-step-desc">Answers are cached in Redis, shared by every API process.
+            The cache empties itself when the placement or the catalog changes. Each call still
+            gets its own <code>recommendation_id</code>, so attribution is not affected.</div></div></div>
         </div>
       </section>
 
@@ -503,13 +553,16 @@
             <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
             <tbody>
               <tr><td>API</td><td>Python 3.11, FastAPI, Uvicorn, background training tasks</td></tr>
-              <tr><td>Storage</td><td>PostgreSQL + pgvector, SQLAlchemy: catalog, events, embeddings, model versions, all scoped by <code>client_id</code></td></tr>
-              <tr><td>ML</td><td>scikit-learn (TF-IDF), sentence-transformers, implicit (ALS), SciPy sparse matrices</td></tr>
-              <tr><td>MLOps</td><td>MLflow (tracking + registry), DVC</td></tr>
+              <tr><td>Storage</td><td>PostgreSQL 17 + pgvector on Supabase, SQLAlchemy: catalog, events, embeddings, model versions, all scoped by <code>client_id</code>. Row level security closes the tables to Supabase's public API. Daily <code>pg_dump</code>, encrypted off-site copy, quarterly restore test</td></tr>
+              <tr><td>Cache</td><td>Redis 7: recommendation answers shared by every process, recently viewed items, traces waiting to be written</td></tr>
+              <tr><td>Search</td><td>Typesense: documentation search of likyly.com, French and English, typo-tolerant. One Typesense shared on the droplet, each project limited to its own collections by scoped keys</td></tr>
+              <tr><td>ML</td><td>scikit-learn (TF-IDF), sentence-transformers (Granite multilingual, reduced to French and English), implicit (ALS), SciPy sparse matrices</td></tr>
+              <tr><td>MLOps</td><td>MLflow (tracking + registry in SQLite, no server to run), DVC</td></tr>
+              <tr><td>Site audit</td><td>Playwright Chromium in its own container: memory cap, no capabilities, internet access through an egress proxy that only reaches public websites. PDF reports with fpdf2</td></tr>
               <tr><td>Edge</td><td>Caddy (TLS), Apache APISIX (rate limiting), Docker on a DigitalOcean droplet</td></tr>
               <tr><td>Accounts &amp; site</td><td>likyly.com in Next.js, Supabase Auth, PostHog</td></tr>
-              <tr><td>Developer tooling</td><td>npx wizard (Node.js, Ink), MCP server (TypeScript), Claude Code skill</td></tr>
-              <tr><td>SDKs</td><td>JS/TS, React, PHP, Python, Java, .NET, Go, Ruby, Rust</td></tr>
+              <tr><td>Developer tooling</td><td>npx wizard (Node.js, Ink), MCP server (TypeScript, local with npx or hosted at mcp.likyly.com with OAuth), Claude Code skill</td></tr>
+              <tr><td>SDKs</td><td>JS/TS, React, PHP, Python, Java, .NET, Go, Ruby, Rust, Swift, Android (Kotlin)</td></tr>
               <tr><td>Observability</td><td>Prometheus, Sentry</td></tr>
             </tbody>
           </table>
@@ -517,8 +570,8 @@
       </section>
 
       <section class="doc-section">
-        <h2 class="doc-section-title">Keeping 8 SDKs correct</h2>
-        <p>The OpenAPI document is the single source of truth. 43 shared request/response
+        <h2 class="doc-section-title">Keeping 11 SDKs correct</h2>
+        <p>The OpenAPI document is the single source of truth. 47 shared request/response
         scenarios are checked against it, and every SDK's test suite replays them. The SDK
         READMEs and code samples are generated, and a CI check fails if they drift from the
         code. The test suite runs the real app against a real Postgres + pgvector.</p>

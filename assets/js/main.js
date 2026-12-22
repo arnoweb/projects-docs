@@ -283,7 +283,8 @@ const labGroups = [
         ai: ["Ollama", "Qwen", "Mistral", {en:"Open-weight models", fr:"Modèles open weight"}],
         stack: [{ en: "AI Assistant", fr: "Assistant IA" }, { en: "MCP Server", fr: "Serveur MCP" }, { en: "Typesense Search", fr: "Recherche Typesense" }, { en: "Local LLM", fr: "LLM local" }, "FastAPI + React"],
         liveUrl: "https://romkade.com",
-        github: "https://github.com/RomKade/romkade-manager"
+        github: "https://github.com/RomKade/romkade-manager",
+        architectureUrl: "romkade/portfolio-architecture.html"
       },
       {
         id: "SIM-027",

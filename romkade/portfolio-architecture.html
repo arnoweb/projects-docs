@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROMKADE: Architecture | ARNAUD.BRETON</title>
+  <meta name="description" content="ROMKADE: features, AI assistant, MCP server and technical architecture of a manager that runs retro handhelds from the computer, ChatGPT, Claude or Google Home.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Diagram styles: colours come from the portfolio tokens */
+    .dg text { font-family: var(--font-mono); fill: var(--text-dim); font-size: 10px; }
+    .dg .t { fill: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .dg .ta { fill: var(--accent); font-size: 11px; font-weight: 700; }
+    .dg .tb { fill: var(--accent-amber); font-size: 9.5px; letter-spacing: .06em; }
+    .dg .lbl { fill: var(--accent-amber); font-size: 9.5px; }
+    .dg .box { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+    .dg .box-a { fill: var(--bg); stroke: var(--accent-dim); stroke-width: 1.2; }
+    .dg .zone { fill: none; stroke: var(--border-soft); stroke-dasharray: 4 4; }
+    .dg .sub { fill: var(--panel); stroke: var(--border-soft); }
+    .dg .ln { stroke: var(--accent); stroke-width: 1.3; fill: none; }
+    .dg .ln-d { stroke: var(--text-faint); stroke-width: 1.2; fill: none; stroke-dasharray: 3 3; }
+    .dg .ah { fill: var(--accent); }
+    .dg .ah-d { fill: var(--text-faint); }
+  </style>
+  <script>
+    // Theme before first paint (no flash): saved choice, else the system preference.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="header-brand"><span class="name">ARNAUD.BRETON</span></div>
+  </header>
+
+  <main class="doc-page">
+    <a href="../index.html#projects" class="doc-back-link">&larr; BACK TO PORTFOLIO</a>
+    <div class="doc-kicker">// LAB ID: AI-031 · RETRO HANDHELD CONTROL</div>
+    <h1 class="doc-title">ROMKADE <span class="mono" style="color: var(--text-dim);">// ARCHITECTURE</span></h1>
+    <p class="doc-lede">A retro handheld (Anbernic, Miyoo…) run from the computer over Wi-Fi, with an
+    AI assistant that knows every game on the card. A hosted MCP server lets ChatGPT, Claude or
+    Google Home launch a game on the console at home.</p>
+    <div class="doc-badges">
+      <span class="tag-chip">Python 3.13 · FastAPI</span>
+      <span class="tag-chip">React 19 + Vite</span>
+      <span class="tag-chip">Typesense</span>
+      <span class="tag-chip">SQLite</span>
+      <span class="tag-chip">AsyncSSH</span>
+      <span class="tag-chip">MCP + OAuth 2.1</span>
+      <span class="tag-chip">Ollama · Claude · Mistral</span>
+      <span class="tag-chip">Docker</span>
+    </div>
+
+    <div class="doc-tabs" role="tablist" aria-label="Architecture views">
+      <button class="doc-tab" role="tab" id="tab-features" aria-controls="features" aria-selected="true">01 · Features</button>
+      <button class="doc-tab" role="tab" id="tab-ai" aria-controls="ai" aria-selected="false" tabindex="-1">02 · AI assistant &amp; MCP</button>
+      <button class="doc-tab" role="tab" id="tab-tech" aria-controls="tech" aria-selected="false" tabindex="-1">03 · Technical architecture</button>
+    </div>
+
+    <!-- ============================== 01 FEATURES ============================== -->
+    <div class="doc-panel" role="tabpanel" id="features" aria-labelledby="tab-features">
+      <section class="doc-section">
+        <h2 class="doc-section-title">What ROMKADE does</h2>
+        <p>ROMKADE Manager runs on the player's computer and reaches the console over the home
+        Wi-Fi. It reads the SD card, builds a real library out of the file names, and plays,
+        saves and adjusts the console without touching it.</p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-card-title">A real library</div>
+            <p>Every game on the card with its cover, genre, year, developer and publisher, from
+            offline databases (libretro, OpenVGDB, MAME lists). Descriptions in French, English
+            and Spanish.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Typo-tolerant search</div>
+            <p>Typesense finds a title even when it is misspelled, by name, genre, region,
+            developer or franchise. If the search server is down, the Manager falls back to
+            SQLite and says so.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Play from the computer</div>
+            <p>Launch and quit a game, save states, volume, Bluetooth sound, screenshots and a
+            virtual gamepad, all from the browser.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Duke, the AI assistant</div>
+            <p>Knows the games on the card, answers questions about them and proposes actions
+            (launch, save, volume). Each action waits for a click. "I'm stuck" reads the console's
+            screen and answers from game guides.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">Cheats</div>
+            <p>The RetroArch cheat database, matched to each game by name.</p>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card-title">ChatGPT, Claude, Google Home</div>
+            <p>The library lives in the cloud. From a conversation or by voice, the player
+            searches it and launches a game on the console, even away from the computer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Supported consoles</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Firmware profile</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Anbernic firmware + Stock OS Mod (H700 chip: RG35XX Pro, Plus, H, SP)</td><td>Tested. Also the only profile where the Manager installs the cloud agent</td></tr>
+              <tr><td>Onion (Miyoo Mini)</td><td>Tested</td></tr>
+              <tr><td>Knulli, Batocera, ROCKNIX / JELOS, muOS, ArkOS, Spruce, MinUI / NextUI, Android (Termux SSH), generic Linux</td><td>Experimental profiles</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Install</h2>
+        <div class="doc-terminal"><span class="dim">$</span> curl -fsSLO https://github.com/RomKade/romkade-manager/releases/latest/download/compose.yaml &amp;&amp; docker compose up -d</div>
+        <p>One Docker image (<code>ghcr.io/romkade/romkade-manager</code>, amd64 and arm64) and a
+        Docker Desktop extension. The interface opens on <code>127.0.0.1:8765</code>.</p>
+      </section>
+    </div>
+
+    <!-- ============================== 02 AI & MCP ============================== -->
+    <div class="doc-panel" role="tabpanel" id="ai" aria-labelledby="tab-ai" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Duke: retrieval first, the model second</h2>
+        <p>Duke is not a free agent with tools. The server decides what the model reads, and the
+        model can only propose actions from a fixed list, which the player confirms with a
+        click. It runs on a local model (Ollama, LM Studio) or on a cloud API (Claude, OpenAI,
+        Mistral, Gemini), the player's choice.</p>
+        <div class="doc-diagram">
+          <svg class="dg" viewBox="0 0 760 250" role="img" aria-labelledby="ai-title ai-desc">
+            <title id="ai-title">Duke assistant pipeline</title>
+            <desc id="ai-desc">A question goes through a guard without any model, then a routing call that picks one of six intents. The server builds a context of about 3,000 tokens from Typesense (games and knowledge passages) and the SQLite catalog. The answer streams back filtered, and proposed actions wait for the player's click before reaching the console. The knowledge passages come from Wikidata, Wikipedia, StrategyWiki and Sega Retro, indexed in Typesense.</desc>
+            <defs>
+              <marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <rect class="box" x="10" y="30" width="120" height="65" rx="3"/>
+            <text class="t" x="22" y="52">QUESTION</text>
+            <text x="22" y="70">asked in the</text>
+            <text x="22" y="85">Manager's chat</text>
+
+            <rect class="box" x="150" y="30" width="130" height="65" rx="3"/>
+            <text class="t" x="162" y="52">GUARD</text>
+            <text x="162" y="70">no model call</text>
+            <text x="162" y="85">ROMs · injections</text>
+
+            <rect class="box-a" x="300" y="30" width="130" height="65" rx="3"/>
+            <text class="ta" x="312" y="52">ROUTER</text>
+            <text x="312" y="70">one LLM call</text>
+            <text x="312" y="85">6 intents</text>
+
+            <rect class="box-a" x="450" y="30" width="140" height="65" rx="3"/>
+            <text class="ta" x="462" y="52">CONTEXT</text>
+            <text x="462" y="70">built by the server</text>
+            <text x="462" y="85">~3,000 tokens</text>
+
+            <rect class="box-a" x="610" y="30" width="140" height="65" rx="3"/>
+            <text class="ta" x="622" y="52">ANSWER</text>
+            <text x="622" y="70">streamed (SSE)</text>
+            <text x="622" y="85">links filtered out</text>
+
+            <line class="ln" x1="130" y1="62" x2="148" y2="62" marker-end="url(#b1)"/>
+            <line class="ln" x1="280" y1="62" x2="298" y2="62" marker-end="url(#b1)"/>
+            <line class="ln" x1="430" y1="62" x2="448" y2="62" marker-end="url(#b1)"/>
+            <line class="ln" x1="590" y1="62" x2="608" y2="62" marker-end="url(#b1)"/>
+
+            <rect class="box" x="10" y="150" width="270" height="70" rx="3"/>
+            <text class="t" x="22" y="172">KNOWLEDGE, NO AI INVOLVED</text>
+            <text x="22" y="190">Wikidata identifies the game</text>
+            <text x="22" y="205">Wikipedia · StrategyWiki · Sega Retro</text>
+
+            <rect class="box-a" x="300" y="150" width="150" height="70" rx="3"/>
+            <text class="ta" x="312" y="172">TYPESENSE</text>
+            <text x="312" y="190">games</text>
+            <text x="312" y="205">knowledge passages</text>
+
+            <rect class="box" x="470" y="150" width="120" height="70" rx="3"/>
+            <text class="t" x="482" y="172">SQLITE</text>
+            <text x="482" y="190">catalog</text>
+            <text x="482" y="205">console state</text>
+
+            <rect class="box" x="610" y="150" width="140" height="70" rx="3"/>
+            <text class="t" x="622" y="172">ACTIONS</text>
+            <text x="622" y="190">proposed by Duke</text>
+            <text x="622" y="205">one click each</text>
+
+            <line class="ln" x1="280" y1="185" x2="298" y2="185" marker-end="url(#b1)"/>
+            <path class="ln" d="M375 150 V 122 H 480 V 97" marker-end="url(#b1)"/>
+            <line class="ln" x1="530" y1="150" x2="530" y2="97" marker-end="url(#b1)"/>
+            <line class="ln" x1="680" y1="95" x2="680" y2="148" marker-end="url(#b1)"/>
+            <text class="lbl" x="383" y="140">search, then read</text>
+          </svg>
+          <div class="doc-diagram-caption">FIG. 1 · Duke reads what the server retrieved. It never runs a command on its own.</div>
+        </div>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Knowledge without AI</div>
+            <div class="doc-step-desc">Wikidata identifies the game, then Wikipedia, StrategyWiki and
+            Sega Retro give the text, cut into passages and indexed in a Typesense
+            <code>knowledge</code> collection. Fan wikis and ad-heavy guide sites are left out on
+            purpose.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">"I'm stuck"</div>
+            <div class="doc-step-desc">The Manager takes a screenshot of the console's framebuffer.
+            A vision model says where the player is, the passages for that spot are found, and the
+            answer is written from them. A model without vision is refused with a clear message.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">Measured, not guessed</div>
+            <div class="doc-step-desc">A test bench asks the same questions to several models and a
+            judge model grades them, to choose the defaults (qwen2.5, mistral-nemo, llama3.1 for
+            local use).</div></div></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">The console in ChatGPT, Claude and Google Home</h2>
+        <p>ROMKADE Cloud is a hosted MCP server at <code>mcp.romkade.com</code> (Streamable HTTP,
+        MCP Apps for the game cards). Supabase Auth is the OAuth 2.1 server: the assistant
+        registers itself, signs the player in with PKCE, and the MCP server checks the ES256
+        token. ROMKADE is published in ChatGPT and in the official MCP registry.</p>
+        <div class="doc-prompt">
+          <span class="doc-prompt-label">PROMPT · IN CHATGPT OR CLAUDE</span>
+          "Launch Streets of Rage 2 on my console."
+          <span class="doc-prompt-result">→ search_games · launch_game · console_status</span>
+        </div>
+        <div class="doc-prompt">
+          <span class="doc-prompt-label">PROMPT · STUCK IN A GAME</span>
+          "I can't get past this boss."
+          <span class="doc-prompt-result">→ look_at_screen (the console's screen, as an image) · game_guide (cited passages)</span>
+        </div>
+        <div class="doc-prompt">
+          <span class="doc-prompt-label">GOOGLE HOME · BY VOICE</span>
+          "Hey Google, play Tetris on ROMKADE."
+          <span class="doc-prompt-result">→ cloud-to-cloud integration: AppSelector, OnOff, Volume</span>
+        </div>
+        <p style="margin-top:16px">15 tools in all: pairing, consoles, library, favorites, cheats,
+        launch, quit, save state, volume, plus <code>game_guide</code> and
+        <code>look_at_screen</code> in beta. The screenshot goes to the assistant's own model and
+        is not stored. Tool arguments and answers are removed before usage analytics.</p>
+      </section>
+    </div>
+
+    <!-- ============================== 03 TECH ============================== -->
+    <div class="doc-panel" role="tabpanel" id="tech" aria-labelledby="tab-tech" hidden>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Runtime architecture</h2>
+        <div class="doc-diagram">
+          <svg class="dg" viewBox="0 0 760 445" role="img" aria-labelledby="rt-title rt-desc">
+            <title id="rt-title">ROMKADE runtime architecture</title>
+            <desc id="rt-desc">On the player's computer, the browser talks to ROMKADE Manager, a FastAPI service on 127.0.0.1:8765 with a SQLite catalog, next to a Typesense container for game and knowledge search and an optional local LLM. The Manager reaches the console over SSH and SFTP on the home Wi-Fi. The ROMKADE agent on the console long polls ROMKADE Cloud on a DigitalOcean droplet, behind Caddy and APISIX. ChatGPT, Claude and Google Home call the cloud's MCP server, with Supabase Auth as the OAuth server. The website and the backups are on OVH.</desc>
+            <defs>
+              <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="c1d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-d" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <rect class="zone" x="10" y="30" width="235" height="370" rx="3"/>
+            <text class="tb" x="10" y="22">PLAYER'S COMPUTER · DOCKER</text>
+            <rect class="zone" x="275" y="30" width="205" height="215" rx="3"/>
+            <text class="tb" x="275" y="22">CONSOLE · HOME WI-FI</text>
+            <rect class="zone" x="495" y="30" width="260" height="215" rx="3"/>
+            <text class="tb" x="495" y="22">DIGITALOCEAN DROPLET</text>
+
+            <!-- Computer -->
+            <rect class="box" x="20" y="45" width="200" height="50" rx="3"/>
+            <text class="t" x="32" y="65">BROWSER</text>
+            <text x="32" y="83">React 19 + Vite interface</text>
+
+            <rect class="box-a" x="20" y="115" width="200" height="120" rx="3"/>
+            <text class="ta" x="32" y="135">ROMKADE MANAGER</text>
+            <text x="32" y="153">FastAPI · 127.0.0.1:8765</text>
+            <text x="32" y="168">SQLite catalog (WAL)</text>
+            <text x="32" y="183">Duke assistant · RAG</text>
+            <text x="32" y="198">secrets in the OS keychain</text>
+            <text x="32" y="213">Host and Origin checks</text>
+            <text x="32" y="228">single write gate to the SD</text>
+
+            <rect class="box-a" x="20" y="255" width="200" height="65" rx="3"/>
+            <text class="ta" x="32" y="275">TYPESENSE 27</text>
+            <text x="32" y="293">games: typo-tolerant search</text>
+            <text x="32" y="308">knowledge: Duke's passages</text>
+
+            <rect class="box" x="20" y="335" width="200" height="55" rx="3"/>
+            <text class="t" x="32" y="355">OLLAMA / LM STUDIO</text>
+            <text x="32" y="371">optional local LLM</text>
+            <text x="32" y="385">qwen2.5 · mistral-nemo</text>
+
+            <line class="ln" x1="120" y1="97" x2="120" y2="113" marker-start="url(#c1)" marker-end="url(#c1)"/>
+            <line class="ln" x1="120" y1="237" x2="120" y2="253" marker-start="url(#c1)" marker-end="url(#c1)"/>
+            <path class="ln" d="M220 228 H 258 V 407 H 283" marker-end="url(#c1)"/>
+            <path class="ln" d="M258 362 H 222" marker-end="url(#c1)"/>
+
+            <!-- Manager -> console -->
+            <line class="ln" x1="220" y1="125" x2="283" y2="125" marker-end="url(#c1)"/>
+            <text class="lbl" x="226" y="118">SSH·SFTP</text>
+
+            <!-- Console -->
+            <rect class="box-a" x="285" y="45" width="185" height="190" rx="3"/>
+            <text class="ta" x="297" y="67">RETRO HANDHELD</text>
+            <text x="297" y="85">Anbernic · Miyoo Mini</text>
+            <text x="297" y="100">RetroArch (UDP commands)</text>
+            <text x="297" y="115">EmulationStation HTTP</text>
+            <text x="297" y="130">uinput · framebuffer</text>
+            <rect class="sub" x="297" y="145" width="161" height="80" rx="2"/>
+            <text class="t" x="307" y="163">ROMKADE AGENT</text>
+            <text x="307" y="179">Python, standard library</text>
+            <text x="307" y="194">8 named actions only</text>
+            <text x="307" y="209">polls the cloud</text>
+
+            <line class="ln" x1="470" y1="190" x2="503" y2="190" marker-end="url(#c1)"/>
+
+            <!-- Droplet -->
+            <rect class="box-a" x="505" y="45" width="40" height="190" rx="3"/>
+            <text class="ta" transform="translate(522 140) rotate(-90)" text-anchor="middle">CADDY → APISIX</text>
+            <text transform="translate(537 140) rotate(-90)" text-anchor="middle">TLS · rate limits</text>
+            <line class="ln" x1="545" y1="140" x2="553" y2="140" marker-end="url(#c1)"/>
+
+            <rect class="box-a" x="555" y="45" width="190" height="190" rx="3"/>
+            <text class="ta" x="567" y="67">ROMKADE CLOUD</text>
+            <text x="567" y="85">mcp.romkade.com</text>
+            <text x="567" y="103">MCP · Streamable HTTP</text>
+            <text x="567" y="118">15 tools + MCP Apps UI</text>
+            <text x="567" y="133">console relay (long poll)</text>
+            <text x="567" y="148">Google Home fulfillment</text>
+            <text x="567" y="166">cloud.sqlite3: library,</text>
+            <text x="567" y="181">favorites, guide cache</text>
+            <text x="567" y="199">demo console for reviewers</text>
+            <text x="567" y="217">512 MB container</text>
+
+            <!-- Clients & services -->
+            <text class="tb" x="285" y="282">AI CLIENTS &amp; SERVICES</text>
+            <rect class="box" x="285" y="292" width="185" height="75" rx="3"/>
+            <text class="t" x="297" y="312">AI CLIENTS</text>
+            <text x="297" y="330">ChatGPT · Claude (MCP)</text>
+            <text x="297" y="345">Google Home (voice)</text>
+            <text x="297" y="360">OAuth through Supabase</text>
+            <path class="ln" d="M470 330 H 525 V 237" marker-end="url(#c1)"/>
+
+            <rect class="box" x="285" y="380" width="185" height="55" rx="3"/>
+            <text class="t" x="297" y="398">LLM APIS (optional)</text>
+            <text x="297" y="414">Claude · OpenAI</text>
+            <text x="297" y="428">Mistral · Gemini</text>
+
+            <rect class="box" x="555" y="292" width="190" height="60" rx="3"/>
+            <text class="t" x="567" y="312">SUPABASE AUTH</text>
+            <text x="567" y="330">OAuth 2.1 · PKCE · ES256</text>
+            <text x="567" y="345">accounts · TOTP</text>
+            <line class="ln-d" x1="650" y1="237" x2="650" y2="290" marker-end="url(#c1d)"/>
+            <text class="lbl" x="656" y="268">JWKS</text>
+
+            <rect class="box" x="555" y="370" width="190" height="65" rx="3"/>
+            <text class="t" x="567" y="390">OVH HOSTING</text>
+            <text x="567" y="406">romkade.com (Astro)</text>
+            <text x="567" y="421">docs (MkDocs) · backups</text>
+          </svg>
+          <div class="doc-diagram-caption">FIG. 2 · Typesense runs next to the Manager, on the player's computer. The console is never exposed: its agent calls the cloud, nothing on the home router is opened.</div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Search with Typesense</h2>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Two collections</div>
+            <div class="doc-step-desc"><code>games</code> holds every game file of the card
+            (title, file name, platform, genre, regions, year, developer, publisher, franchise),
+            with genre and region names in French, English and Spanish. <code>knowledge</code>
+            holds the guide passages Duke reads.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">Typos and weights</div>
+            <div class="doc-step-desc">Up to 2 typos and prefix search for games, with the title
+            weighted first. Words are also split on hyphens, dots, colons and apostrophes, as
+            ROM file names are written. Knowledge search allows 1 typo, and theme questions use
+            exact phrases.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">Rebuilt without downtime</div>
+            <div class="doc-step-desc">A background loop watches the catalog. When it changes
+            (sync, transfer, a new card), a new collection is filled and the alias switches to
+            it, so the search keeps answering during a rebuild.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">04</div><div>
+            <div class="doc-step-title">Never blocking</div>
+            <div class="doc-step-desc">If Typesense doesn't answer, the Manager searches SQLite
+            and retries Typesense every 30 seconds. Each answer says which engine gave it.</div></div></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">From ChatGPT to the console</h2>
+        <div class="doc-steps">
+          <div class="doc-step"><div class="doc-step-num">01</div><div>
+            <div class="doc-step-title">Pairing</div>
+            <div class="doc-step-desc">The ROMKADE app on the console draws a 6-character code on
+            the screen (no 0, O, 1 or I, valid 15 minutes). The player gives it to the assistant,
+            or links the console from the Manager.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">02</div><div>
+            <div class="doc-step-title">The library in the cloud</div>
+            <div class="doc-step-desc">The agent sends file names and sizes only. The cloud sorts
+            and enriches them with the Manager's offline databases, so the library can be searched
+            while the console is off.</div></div></div>
+          <div class="doc-step"><div class="doc-step-num">03</div><div>
+            <div class="doc-step-title">The command</div>
+            <div class="doc-step-desc"><code>launch_game</code> puts the command in a queue. The
+            agent's long poll (about 25 seconds) picks it up and runs it, then posts the result. A
+            console that hasn't polled for 45 seconds is shown as asleep.</div></div></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Stack</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+            <tbody>
+              <tr><td>Manager</td><td>Python 3.13, FastAPI, Uvicorn, SQLite (WAL, Alembic), AsyncSSH with one pooled connection</td></tr>
+              <tr><td>Interface</td><td>React 19, Vite, served by the Manager</td></tr>
+              <tr><td>Search</td><td>Typesense 27 in its own container, next to the Manager; SQLite fallback</td></tr>
+              <tr><td>AI</td><td>Ollama or LM Studio locally; Anthropic, OpenAI, Mistral or Gemini APIs; Message Batches for game descriptions</td></tr>
+              <tr><td>Console control</td><td>SSH / SFTP, RetroArch network commands, EmulationStation HTTP, <code>/dev/uinput</code>, BlueZ, framebuffer screenshots</td></tr>
+              <tr><td>Cloud</td><td>Python MCP SDK (Streamable HTTP, MCP Apps), SQLite, Docker on a DigitalOcean droplet behind Caddy and Apache APISIX</td></tr>
+              <tr><td>Accounts</td><td>Supabase Auth (OAuth 2.1 with dynamic registration and PKCE, TOTP), Cloudflare Turnstile</td></tr>
+              <tr><td>Voice</td><td>Google Home cloud-to-cloud (STREAMING_BOX), HomeGraph</td></tr>
+              <tr><td>Data</td><td>libretro thumbnails and databases, OpenVGDB, MAME / FBNeo lists, RetroArch cheats, Wikidata, Wikipedia, StrategyWiki, Sega Retro</td></tr>
+              <tr><td>Site &amp; docs</td><td>Astro (static, strict CSP), MkDocs Material in French, English and Spanish, on OVH</td></tr>
+              <tr><td>Delivery</td><td>Docker image on ghcr.io (amd64, arm64), Docker Desktop extension, GitHub Actions: end-to-end install test against a fake SSH console, daily Trivy scan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Safe by design</h2>
+        <p>The Manager listens on <code>127.0.0.1</code> only and checks the Host and Origin
+        headers, so a web page cannot drive it. The console's host key is pinned on first use.
+        Every write to the SD card goes through one gate: temporary file, SHA-256 check, rename,
+        backup of what it replaces. The console agent accepts 8 named actions and never a
+        command line. The cloud stores secrets as hashes, requires a second factor when the
+        account has one, and is backed up every night to OVH.</p>
+      </section>
+    </div>
+
+    <div class="doc-footer-links">
+      <a href="https://romkade.com" target="_blank" rel="noopener" class="btn btn-secondary">[ LIVE SITE ]</a>
+      <a href="https://github.com/RomKade/romkade-manager" target="_blank" rel="noopener" class="btn btn-secondary">[ GITHUB ]</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>ARNAUD.BRETON · TECH PORTFOLIO SYSTEM</div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.doc-tab'));
+      function show(id, focus) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
+        if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          var next = tabs[(i + d + tabs.length) % tabs.length];
+          show(next.getAttribute('aria-controls'), true);
+        });
+      });
+      document.querySelectorAll('[data-tab-link]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          show(a.getAttribute('data-tab-link'));
+          window.scrollTo({ top: document.querySelector('.doc-tabs').offsetTop - 80 });
+        });
+      });
+      var initial = location.hash.slice(1);
+      if (['features', 'ai', 'tech'].indexOf(initial) !== -1) show(initial);
+    })();
+  </script>
+</body>
+</html>
