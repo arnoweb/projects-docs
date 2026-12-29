@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Extension Job Radar : informations utilisées et confidentialité. Job Radar extension: privacy policy.">
+<title>Extension Job Radar : confidentialité / privacy</title>
+<style>
+body { font: 17px/1.6 system-ui, sans-serif; color: #20201d; background: #fffef9; margin: 0; }
+main { max-width: 680px; margin: 0 auto; padding: 48px 20px 80px; }
+h1 { font-size: 30px; line-height: 1.2; } h2 { font-size: 20px; margin-top: 34px; }
+section + section { border-top: 1px solid #ddd6c8; margin-top: 56px; padding-top: 24px; }
+[data-only=fr] #en, [data-only=en] #fr { display: none; }
+[data-only] section + section { border: 0; margin: 0; padding: 0; }
+nav { display: flex; gap: 16px; } a { color: #2456c8; } a[aria-current] { color: inherit; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body><main>
+<nav aria-label="Langue / Language"><a href="?lang=fr" lang="fr">Français</a><a href="?lang=en" lang="en">English</a></nav>
+<section id="fr">
+<h1>Extension Job Radar : confidentialité</h1>
+<p>Mise à jour : 29 décembre 2026.</p>
+<p>L'extension remplit un formulaire de candidature avec les informations que vous avez enregistrées dans Job Radar, l'application installée sur votre ordinateur.</p>
+<h2>Informations utilisées</h2>
+<p>Votre nom, vos coordonnées, votre texte de motivation, votre CV et votre lettre pour l'offre choisie. L'extension les demande à Job Radar, sur votre ordinateur, au moment de remplir le formulaire.</p>
+<h2>Où elles vont</h2>
+<p>Dans le formulaire du site que vous avez ouvert depuis l'offre, et nulle part ailleurs. Si le formulaire se trouve sur un autre site, l'extension attend votre clic. Le site reçoit votre candidature quand vous l'envoyez. Certains sites enregistrent les champs ou les fichiers dès qu'ils sont remplis : leur propre politique s'applique.</p>
+<p>L'éditeur de l'extension ne reçoit aucune donnée. Il n'y a ni mesure d'audience, ni publicité, ni vente, ni partage avec un tiers.</p>
+<h2>Pages lues</h2>
+<p>L'extension agit dans les onglets ouverts depuis une offre de Job Radar, et dans ceux que ces onglets ouvrent. Elle y lit les champs du formulaire pour savoir quoi écrire. Cette lecture reste dans votre navigateur. Elle ne lit pas vos autres onglets ni votre historique.</p>
+<h2>Durée de conservation</h2>
+<p>Pour suivre une candidature, l'extension garde le titre de l'offre, son numéro et le nom du site. Ces éléments s'effacent à la fermeture de l'onglet ou du navigateur, et ne servent plus après 24 heures. Vos coordonnées et vos fichiers ne sont pas conservés par l'extension.</p>
+<h2>Ce qu'elle ne fait pas</h2>
+<p>Elle ne remplit pas les mots de passe, ne coche pas les consentements, ne passe pas les captchas et n'envoie pas la candidature.</p>
+<h2>Règles du Chrome Web Store</h2>
+<p>L'utilisation des informations reçues par l'extension respecte les règles du Chrome Web Store sur les données des utilisateurs, y compris les exigences d'utilisation limitée (Limited Use).</p>
+<h2>Contact</h2>
+<p>Écrivez à l'adresse indiquée sur la fiche de l'extension dans le Chrome Web Store.</p>
+</section>
+<section id="en" lang="en">
+<h1>Job Radar extension: privacy</h1>
+<p>Updated: December 29, 2026.</p>
+<p>The extension fills in a job application form with the information you saved in Job Radar, the application installed on your computer.</p>
+<h2>Information used</h2>
+<p>Your name, contact details, short motivation text, CV and cover letter for the chosen job. The extension asks Job Radar for them, on your computer, when it fills in the form.</p>
+<h2>Where it goes</h2>
+<p>Into the form of the site you opened from the job page, and nowhere else. If the form is on another site, the extension waits for your click. The site receives your application when you send it. Some sites save fields or files as soon as they are filled in: their own policy applies.</p>
+<p>The publisher of the extension receives no data. There are no analytics, no ads, no sale and no sharing with third parties.</p>
+<h2>Pages read</h2>
+<p>The extension acts in tabs opened from a Job Radar job page, and in tabs opened by those tabs. It reads the form fields there to know what to write. This stays in your browser. It does not read your other tabs or your history.</p>
+<h2>Retention</h2>
+<p>To follow an application, the extension keeps the job title, its number and the site name. They are erased when the tab or the browser is closed, and are no longer used after 24 hours. The extension does not keep your contact details or files.</p>
+<h2>What it does not do</h2>
+<p>It does not fill in passwords, tick consent boxes, solve captchas or send the application.</p>
+<h2>Chrome Web Store rules</h2>
+<p>The use of information received by the extension complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+<h2>Contact</h2>
+<p>Write to the address shown on the extension's Chrome Web Store page.</p>
+</section>
+</main>
+<script>
+// ?lang=fr ou ?lang=en ; sans rien, les deux versions restent visibles
+const lang = new URLSearchParams(location.search).get("lang");
+if (lang === "fr" || lang === "en") {
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.only = lang;
+  document.querySelector(`nav a[lang=${lang}]`).setAttribute("aria-current", "page");
+}
+</script></body></html>
