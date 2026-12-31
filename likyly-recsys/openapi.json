@@ -23512,7 +23512,7 @@
         "x-required-key": "secret"
       },
       "get": {
-        "description": "**Key:** your secret key (`sk_...`), from your server only.\n\nThe Shopify shop the LIKYLY app for Shopify tied to this workspace. `404` when none.\nSecret key only.",
+        "description": "**Key:** your secret key (`sk_...`), or a developer key (`lk_...`) with the `catalog:read` scope.\n\nThe Shopify shop the LIKYLY app for Shopify tied to this workspace. `404` when none.\nThe secret key, or a developer key that reads the catalog: the wizard, on a Shopify theme,\nsees the store the app already connects and asks for no Shopify credentials.",
         "operationId": "shopify_link_get",
         "responses": {
           "200": {
@@ -23568,7 +23568,7 @@
         "tags": [
           "integrations"
         ],
-        "x-required-key": "secret"
+        "x-required-key": "scope:catalog:read"
       },
       "put": {
         "description": "**Key:** your secret key (`sk_...`), from your server only.\n\nCalled by the LIKYLY app for Shopify when a shop connects: the shop is tied to this\nworkspace (a shop tied to another workspace moves here, this workspace's previous shop is\nlet go). Secret key, plus the app's own secret in `X-Likyly-App-Secret`.",
